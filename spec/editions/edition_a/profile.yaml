@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+profile_id: edition_a
+legacy_aliases: [edition4]
+display_name: AEDP-4607 Edition A Version 1
+version_ids: ["40"]
+status: framing_and_public_profile_samples_verified
+packet_header: ../../common/packet_header.yaml
+segment_header: ../../common/segment_header.yaml
+segment_types: ../../common/segment_types.yaml
+dwell_existence_mask: ../../common/dwell_existence_mask.yaml
+sample_evidence:
+  - test-data/4607/Ed_4_pr_scenario_10tgts_precisionTargetingMaskPlusRCS.4607
+  - test-data/4607/Ed_4_pr_scenario_10tgts_situationAwarenessMask.4607

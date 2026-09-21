@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+name: dwell_existence_mask
+status: transcribed-common-layout
+size_bytes: 8
+bits: 64
+byte_order: big-endian
+bit_numbering:
+  wire_order: most_significant_bit_first
+  numeric_bit_range: "63..0"
+  named_bits: "63..16"
+  spare_bits: "15..0"
+fields:
+  - {id: D2, name: revisit_index, bit: 63, scope: dwell}
+  - {id: D3, name: dwell_index, bit: 62, scope: dwell}
+  - {id: D4, name: last_dwell_of_revisit, bit: 61, scope: dwell}
+  - {id: D5, name: target_report_count, bit: 60, scope: dwell}
+  - {id: D6, name: dwell_time, bit: 59, scope: dwell}
+  - {id: D7, name: sensor_position_latitude, bit: 58, scope: dwell}
+  - {id: D8, name: sensor_position_longitude, bit: 57, scope: dwell}
+  - {id: D9, name: sensor_position_altitude, bit: 56, scope: dwell}
+  - {id: D10, name: latitude_scale_factor, bit: 55, scope: dwell}
+  - {id: D11, name: longitude_scale_factor, bit: 54, scope: dwell}
+  - {id: D12, name: sensor_position_uncertainty_along_track, bit: 53, scope: dwell}
+  - {id: D13, name: sensor_position_uncertainty_cross_track, bit: 52, scope: dwell}
+  - {id: D14, name: sensor_position_uncertainty_altitude, bit: 51, scope: dwell}
+  - {id: D15, name: sensor_track, bit: 50, scope: dwell}
+  - {id: D16, name: sensor_speed, bit: 49, scope: dwell}
+  - {id: D17, name: sensor_vertical_velocity, bit: 48, scope: dwell}
+  - {id: D18, name: sensor_track_uncertainty, bit: 47, scope: dwell}
+  - {id: D19, name: sensor_speed_uncertainty, bit: 46, scope: dwell}
+  - {id: D20, name: sensor_vertical_velocity_uncertainty, bit: 45, scope: dwell}
+  - {id: D21, name: platform_orientation_heading, bit: 44, scope: dwell}
+  - {id: D22, name: platform_orientation_pitch, bit: 43, scope: dwell}
+  - {id: D23, name: platform_orientation_roll, bit: 42, scope: dwell}
+  - {id: D24, name: dwell_area_center_latitude, bit: 41, scope: dwell}
+  - {id: D25, name: dwell_area_center_longitude, bit: 40, scope: dwell}
+  - {id: D26, name: dwell_area_range_half_extent, bit: 39, scope: dwell}
+  - {id: D27, name: dwell_area_dwell_angle_half_extent, bit: 38, scope: dwell}
+  - {id: D28, name: sensor_orientation_heading, bit: 37, scope: dwell}
+  - {id: D29, name: sensor_orientation_pitch, bit: 36, scope: dwell}
+  - {id: D30, name: sensor_orientation_roll, bit: 35, scope: dwell}
+  - {id: D31, name: minimum_detectable_velocity, bit: 34, scope: dwell}
+  - {id: D32.1, name: mti_report_index, bit: 33, scope: target_report}
+  - {id: D32.2, name: target_location_hi_res_latitude, bit: 32, scope: target_report}
+  - {id: D32.3, name: target_location_hi_res_longitude, bit: 31, scope: target_report}
+  - {id: D32.4, name: target_location_delta_latitude, bit: 30, scope: target_report}
+  - {id: D32.5, name: target_location_delta_longitude, bit: 29, scope: target_report}
+  - {id: D32.6, name: target_location_geodetic_height, bit: 28, scope: target_report}
+  - {id: D32.7, name: target_velocity_line_of_sight_component, bit: 27, scope: target_report}
+  - {id: D32.8, name: target_wrap_velocity, bit: 26, scope: target_report}
+  - {id: D32.9, name: target_snr, bit: 25, scope: target_report}
+  - {id: D32.10, name: target_classification, bit: 24, scope: target_report}
+  - {id: D32.11, name: target_classification_probability, bit: 23, scope: target_report}
+  - {id: D32.12, name: target_measurement_uncertainty_slant_range, bit: 22, scope: target_report}
+  - {id: D32.13, name: target_measurement_uncertainty_cross_range, bit: 21, scope: target_report}
+  - {id: D32.14, name: target_measurement_uncertainty_height, bit: 20, scope: target_report}
+  - {id: D32.15, name: target_measurement_uncertainty_radial_velocity, bit: 19, scope: target_report}
+  - {id: D32.16, name: truth_tag_application, bit: 18, scope: target_report}
+  - {id: D32.17, name: truth_tag_entity, bit: 17, scope: target_report}
+  - {id: D32.18, name: target_radar_cross_section, bit: 16, scope: target_report}
+spare:
+  numeric_bits: "15..0"
+  mask: "0x000000000000ffff"
+  required_value: 0
+structural_rules:
+  - The mask is the first field in a Dwell Segment payload.
+  - A set named bit indicates that the corresponding field is present on the wire.
+  - Dwell-scope fields occur once, in field order, before target reports.
+  - Target-report-scope fields occur in field order for each reported target.
+  - The target report structure is repeated according to target_report_count when that count is present.
+validation_status:
+  bit_mapping: recorded
+  spare_bits_zero: recorded
+  cross_field_dependencies: pending_edition_review
+notes:
+  - Field identifiers are specification field numbers, not numeric bit positions.
+  - Edition overlays must record any changed meaning, dependency, or availability explicitly.

@@ -1,0 +1,28 @@
+STANAG 4607 Forward Analysis Scripts — robustness update
+
+Changes for S4S Toolkit v0.15.5 corpus runs:
+
+- Source-summary parse failures are recorded but no longer abort the corpus run.
+- dump_all_4607_summaries.bat now writes results\summaries\summary_status.csv.
+- Component exit codes are normalized:
+    0 = clean stage
+    1 = per-file exceptions
+    2 = fatal setup/infrastructure problem
+- run_4607_conversion_analysis.bat continues after exit 1 and stops only on 2+.
+- compare_4607_v40_v50_variants.bat now overwrites its temporary PowerShell
+  helper instead of appending to a stale helper after an interrupted run.
+- Comparison processing errors return 1 while preserving usable output.
+
+Expected with a corpus containing malformed/nonconforming files:
+valid files continue through the pipeline, failed summaries/conversions remain
+logged, incomplete sets are skipped, and the final master CSV contains every
+complete five-representation set.
+
+For a clean repeat, use a new/empty results directory.
+
+Additional v2.1 correction:
+- Fixed run_4607_conversion_analysis.bat command dispatch. In cmd.exe, SHIFT does
+  not modify %*, so the prior generic stage runner accidentally attempted to
+  execute the quoted stage label (for example "Source summaries") as a command.
+  The wrapper now invokes each stage explicitly and uses a helper only to
+  interpret its exit code.

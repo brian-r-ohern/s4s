@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+profile_id: edition2_errata2
+overlays: ../edition2/profile.yaml
+status: pending_transcription
+source_type: published_errata

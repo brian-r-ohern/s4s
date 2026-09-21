@@ -1,0 +1,16 @@
+File: dump-input-v40.4607
+Packets: 194
+Platforms: 1
+  Test Data: 194 packets
+Versions: 40=194
+Bytes: 28357
+Segments: DWELL=154 FREE_TEXT=1 JOB_DEFINITION=20 MISSION=20
+Security:
+  UNCLASSIFIED (5), system=US, code=0x0000: 194 packets
+Exercise Indicator:
+  Exercise - Simulated (129, 0x81): 194 packets
+Validation:
+  issues: 0
+  errors: 0
+Dwells: 154
+Target reports: 218

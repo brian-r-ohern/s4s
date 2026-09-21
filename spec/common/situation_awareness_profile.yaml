@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+name: situation_awareness_profile
+status: implemented
+segment_type: 2
+existence_mask: "0xffc71fc260060000"
+source_evidence:
+  - test-data/4607/Ed_1_pr_scenario_10tgts_situationAwarenessMask.4607
+  - test-data/4607/Ed_2_pr_scenario_10tgts_situationAwarenessMask.4607
+  - test-data/4607/Ed_3_pr_scenario_10tgts_situationAwarenessMask.4607
+  - test-data/4607/Ed_4_pr_scenario_10tgts_situationAwarenessMask.4607
+implemented_fields:
+  dwell: [D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D15, D16, D17, D21, D22, D23, D24, D25, D26, D27]
+  target_report: [D32.1, D32.4, D32.5, D32.16, D32.17]
+notes:
+  - Target latitude and longitude are reconstructed from dwell-center coordinates, scale factors, and signed delta values.
+  - Raw delta values are preserved in the typed Target Report model.

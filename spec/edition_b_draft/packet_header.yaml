@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+edition: B
+version: 1
+status: draft
+framing_family: edition-b
+sync_pattern:
+  bytes: 8
+  ascii: NATO4607
+packet_header_bytes: 48
+fields:
+  - {id: P1, name: sync_pattern, bytes: 8, form: A, mandatory: true}
+  - {id: P2, name: version_id, bytes: 2, form: A, mandatory: true}
+  - {id: P3, name: packet_size, bytes: 4, form: I32, mandatory: true}
+  - {id: P4, name: nationality, bytes: 2, form: A, mandatory: true}
+  - {id: P5, name: security_classification, bytes: 1, form: E8, mandatory: true}
+  - {id: P6, name: classification_system, bytes: 2, form: A, mandatory: true}
+  - {id: P7, name: security_code, bytes: 2, form: FL16, mandatory: true}
+  - {id: P8, name: exercise_indicator, bytes: 1, form: E8, mandatory: true}
+  - {id: P9, name: platform_id, bytes: 10, form: A, mandatory: true}
+  - {id: P10, name: mission_id, bytes: 4, form: I32, mandatory: true}
+  - {id: P11, name: job_id, bytes: 4, form: I32, mandatory: true}
+  - {id: P12, name: reference_year, bytes: 2, form: I16, mandatory: true}
+  - {id: P13, name: reference_month, bytes: 1, form: I8, mandatory: true}
+  - {id: P14, name: reference_day, bytes: 1, form: I8, mandatory: true}
+  - {id: P15, name: timestamp_ms, bytes: 4, form: I32, mandatory: true}

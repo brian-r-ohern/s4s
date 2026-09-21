@@ -1,0 +1,2 @@
+platformId, jobId, startTime_secSince1970_GMT, endTime_secSince1970_GMT, nRevisits, nTotalDwells, nTotalMti, nMtiOnTgts, nMtiWithTruth, isMovingJob, lat1,lon1, lat2,lon2, lat3,lon3, lat4,lon4
+Test, 1, 1291104002.150000, 1291104593.229000, 19, 154, 218, 218, 0, 0, 40.74254, -113.92729, 40.74240, -113.80893, 40.65236, -113.80918, 40.65250, -113.92740

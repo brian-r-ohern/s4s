@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+status: implementation_foundation
+byte_order: big_endian
+primitives:
+  unsigned_integer:
+    widths_bits: [8, 16, 24, 32, 64]
+  signed_integer:
+    widths_bits: [8, 16, 24, 32, 64]
+    representation: twos_complement
+  fixed_ascii:
+    encoding: US-ASCII
+    default_padding: space
+  existence_mask:
+    representation: unsigned_integer
+  unsigned_binary_angle:
+    domain_degrees: "[0, 360)"
+    formula: degrees = raw * 360 / 2^bits
+  signed_binary_angle:
+    representation: twos_complement
+    domain_degrees: "[-180, 180)"
+    formula: degrees = raw * 180 / 2^(bits-1)
+  scaled_integer:
+    formula: physical_value = raw * scale
+  reserved_value:
+    behavior: map specified unavailable raw values to null at typed-field layer
+notes:
+  - Exact widths, scales, reserved values, and angle forms are assigned by edition field definitions.
+  - These generic primitives are not a substitute for the normative publications.

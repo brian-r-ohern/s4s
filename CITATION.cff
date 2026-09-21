@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "STANAG 4607 Software Toolkit"
+type: software
+abstract: "An independent, version-aware Python, C++20, and Java 17 toolkit for reading, writing, validating, inspecting, filtering, converting, and exporting STANAG 4607 data."
+authors:
+  - family-names: "O'Hern"
+    given-names: "Brian R."
+    email: "brian.r.ohern@gmail.com"
+version: "1.0.0"
+date-released: "2026-09-21"
+license: "Apache-2.0"
+keywords:
+  - "STANAG 4607"
+  - "GMTI"
+  - "NATO interoperability"
+  - "binary protocol"
+  - "GeoJSON"

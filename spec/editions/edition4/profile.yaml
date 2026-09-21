@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+profile_id: edition4
+status: compatibility_alias
+alias_for: ../edition_a/profile.yaml
+wire_version_id: "40"
+notes:
+  - "Edition 4" is retained as a project compatibility name for the lineage now published as AEDP-4607 Edition A.
+  - Current public samples in test-data/4607 with the Ed_4 prefix carry Version ID 40.

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Specification clarification
+description: Propose or discuss an ambiguous implementation rule
+title: "[clarification] "
+labels: [clarification]
+body:
+  - type: input
+    id: edition
+    attributes: {label: Edition/profile}
+    validations: {required: true}
+  - type: input
+    id: locator
+    attributes: {label: Publication locator (do not paste restricted text)}
+  - type: textarea
+    id: question
+    attributes: {label: Question}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Evidence and alternatives}
+  - type: textarea
+    id: impact
+    attributes: {label: Implementation and interoperability impact}

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Bug report
+description: Report incorrect parsing, encoding, validation, or tooling behavior
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes: {label: Description}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: Toolkit version}
+  - type: input
+    id: edition
+    attributes: {label: STANAG edition/profile}
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Use synthetic or lawfully redistributable data; do not attach sensitive material.
+  - type: textarea
+    id: expected
+    attributes: {label: Expected behavior and evidence}

@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+normative_documents_redistributed: false
+official_catalogue: https://nso.nato.int/nso/nsdd/main/standards
+profiles:
+  edition1:
+    display_name: STANAG 4607 Edition 1
+    version_ids_observed: ["11"]
+    publication_available: true
+    samples_available: true
+    status: semantic_implemented_dwell_target_sample_verified
+  edition2_as_published:
+    display_name: STANAG 4607 Edition 2 as published
+    version_ids_observed: ["20", "21"]
+    publication_available: true
+    samples_available: true
+    status: semantic_implemented_dwell_target_sample_verified
+  edition2_errata2:
+    display_name: STANAG 4607 Edition 2 with Errata Sheet 2
+    publication_available: true
+    samples_available: false
+    status: overlay_pending
+  edition3:
+    display_name: STANAG 4607 Edition 3
+    version_ids_observed: ["30"]
+    publication_available: true
+    samples_available: true
+    status: semantic_implemented_dwell_target_sample_verified
+  edition_a:
+    display_name: AEDP-4607 Edition A Version 1
+    version_ids_observed: ["40"]
+    publication_available: true
+    samples_available: true
+    status: semantic_implemented_dwell_target_sample_verified
+  edition_b_draft:
+    display_name: Edition B draft
+    publication_available: private_draft_only
+    samples_available: synthetic_only
+    status: draft_semantic_implemented_synthetic_verified
+    explicit_opt_in_required: true

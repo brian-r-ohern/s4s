@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+status: draft-source-transcription
+source: AEDP-4607 Edition B Version 1 draft, 7 Aug 2026
+segments:
+  job_definition:
+    type: 5
+    existence_mask: {field: J1, bytes: 4, bits: 32}
+    fields: J2-J29
+    notes:
+      - Mandatory J2-J16 bits are required to be one; J17-J29 are optional/conditional according to the draft.
+  hrr:
+    type: 3
+    existence_mask: {field: H1, bytes: 5, bits: 40}
+    fields: H2-H34
+    scatterer_record:
+      fields: [H34.1, H34.2, H34.3, H34.4]
+      magnitude_width_field: H25
+      phase_width_field: H26
+    notes:
+      - H32 and H33 are packet index and total packet count in the draft.
+  maritime_mode:
+    type: 4
+    existence_mask: {field: MM1, bytes: 4, bits: 32}
+    fields: MM2-MM22
+    clutter_detection_record:
+      fields: [MM22.1, MM22.2, MM22.3, MM22.4]
+  packet_security:
+    type: 103
+    fields:
+      - {id: PS1, name: packet_security_syntax, bytes: 1, form: E8}
+      - {id: PS2, name: packet_security_text, bytes: variable, form: UTF-8, max_bytes: 2048}

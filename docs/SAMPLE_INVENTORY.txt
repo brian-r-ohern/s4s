@@ -1,0 +1,8 @@
+test-data/4607/Ed_1_pr_scenario_10tgts_precisionTargetingMask.4607: bytes=28139 packets=194 versions=['11'] segments={1: 20, 2: 154, 5: 20, 6: 1} dwell_masks={'0xff3fffff9ffe0000': 154} targets=218
+test-data/4607/Ed_1_pr_scenario_10tgts_situationAwarenessMask.4607: bytes=21623 packets=194 versions=['11'] segments={1: 20, 2: 154, 5: 20, 6: 1} dwell_masks={'0xffc71fc260060000': 154} targets=218
+test-data/4607/Ed_2_pr_scenario_10tgts_precisionTargetingMask.4607: bytes=28139 packets=194 versions=['20'] segments={1: 20, 2: 154, 5: 20, 6: 1} dwell_masks={'0xff3fffff9ffe0000': 154} targets=218
+test-data/4607/Ed_2_pr_scenario_10tgts_situationAwarenessMask.4607: bytes=21623 packets=194 versions=['20'] segments={1: 20, 2: 154, 5: 20, 6: 1} dwell_masks={'0xffc71fc260060000': 154} targets=218
+test-data/4607/Ed_3_pr_scenario_10tgts_precisionTargetingMaskPlusRCS.4607: bytes=28357 packets=194 versions=['30'] segments={1: 20, 2: 154, 5: 20, 6: 1} dwell_masks={'0xff3fffff9fff0000': 154} targets=218
+test-data/4607/Ed_3_pr_scenario_10tgts_situationAwarenessMask.4607: bytes=21623 packets=194 versions=['30'] segments={1: 20, 2: 154, 5: 20, 6: 1} dwell_masks={'0xffc71fc260060000': 154} targets=218
+test-data/4607/Ed_4_pr_scenario_10tgts_precisionTargetingMaskPlusRCS.4607: bytes=28357 packets=194 versions=['40'] segments={1: 20, 2: 154, 5: 20, 6: 1} dwell_masks={'0xff3fffff9fff0000': 154} targets=218
+test-data/4607/Ed_4_pr_scenario_10tgts_situationAwarenessMask.4607: bytes=21623 packets=194 versions=['40'] segments={1: 20, 2: 154, 5: 20, 6: 1} dwell_masks={'0xffc71fc260060000': 154} targets=218

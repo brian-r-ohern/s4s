@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stanag4607"
+version = "1.0.0"
+description = "Version-aware STANAG 4607 framing and inspection toolkit"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{name = "Brian R. O'Hern", email = "brian.r.ohern@gmail.com"}]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+stanag4607-dump = "stanag4607.cli:main"
+stanag4607-filter = "stanag4607.filter_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,46 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {"major": 3, "minor": 20, "patch": 0},
+  "configurePresets": [
+    {
+      "name": "linux-debug",
+      "displayName": "Linux Debug (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/../build/cpp/linux-debug",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug", "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"}
+    },
+    {
+      "name": "linux-release",
+      "displayName": "Linux Release (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/../build/cpp/linux-release",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    },
+    {
+      "name": "windows-ucrt64-debug",
+      "displayName": "Windows MSYS2 UCRT64 Debug (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/../build/cpp/windows-ucrt64-debug",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug", "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"}
+    },
+    {
+      "name": "windows-ucrt64-release",
+      "displayName": "Windows MSYS2 UCRT64 Release (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/../build/cpp/windows-ucrt64-release",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    }
+  ],
+  "buildPresets": [
+    {"name": "linux-debug", "configurePreset": "linux-debug"},
+    {"name": "linux-release", "configurePreset": "linux-release"},
+    {"name": "windows-ucrt64-debug", "configurePreset": "windows-ucrt64-debug"},
+    {"name": "windows-ucrt64-release", "configurePreset": "windows-ucrt64-release"}
+  ],
+  "testPresets": [
+    {"name": "linux-debug", "configurePreset": "linux-debug", "output": {"outputOnFailure": true}},
+    {"name": "linux-release", "configurePreset": "linux-release", "output": {"outputOnFailure": true}},
+    {"name": "windows-ucrt64-debug", "configurePreset": "windows-ucrt64-debug", "output": {"outputOnFailure": true}},
+    {"name": "windows-ucrt64-release", "configurePreset": "windows-ucrt64-release", "output": {"outputOnFailure": true}}
+  ]
+}

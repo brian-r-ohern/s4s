@@ -1,0 +1,13 @@
+.\dump_all_4607_summaries.bat .\bulk .\4607 .\results\summaries > conversion_analysis.out
+
+.\populate_4607_v40.bat .\bulk .\results\summaries .\4607 .\results\40 >> conversion_analysis.out
+
+.\build_v50_variants_and_compare.bat .\bulk .\results\40 .\4607 .\results .\sample_4774.xml >> conversion_analysis.out
+
+.\compare_4607_fourway.bat ^
+  .\bulk ^
+  .\results\40 ^
+  .\results\50-HR ^
+  .\results\50-4774 ^
+  .\4607 ^
+  .\results\comparison >> conversion_analysis.out

@@ -1,0 +1,18 @@
+STANAG 4607 Software Toolkit
+Copyright 2026 Brian R. O'Hern
+
+The original toolkit source code, build and packaging files, machine-readable
+implementation descriptions, and independently authored documentation are
+licensed solely under the Apache License, Version 2.0.
+
+This product is an independent implementation of NATO STANAG 4607 and is not an official NATO product or interpretation of a NATO publication.
+
+NATO, STANAG, AEDP, and related names may be trademarks or identifiers of
+the North Atlantic Treaty Organization. Their use here describes protocol
+compatibility only and does not imply NATO sponsorship, endorsement, or
+certification.
+
+Normative NATO publications are not included in this distribution. They
+must be obtained from the NATO Standardization Office or another authorized
+source under the terms applicable to those publications.
+

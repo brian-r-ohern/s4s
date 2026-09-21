@@ -1,0 +1,36 @@
+S4S Edition B down-conversion action report
+tool_version=1.0.0
+source=downconvert-input-v50.4607
+output=downconverted-v40.4607
+target_version=40
+
+SUMMARY
+input_packets=194
+input_segments=195
+output_bytes=28357
+packet_security_segments_dropped=0
+packet_security_packets=0
+packet_security_indicator_bits_cleared=0
+unique_packet_security_representations_preserved=0
+hrr_segments_dropped=0
+maritime_mode_segments_dropped=0
+mission_reference_dates_reconstructed=20
+dwells_reencoded=154
+target_reports_reencoded=218
+height_precision_reductions=0
+snr_precision_reductions=0
+rcs_precision_reductions=0
+
+ACTIONS
+- Packet Security: dropped from V40 output; each unique syntax+content representation preserved in downconverted-v40.4607.pss.utf8.
+- Packet Header: Edition B 48-byte framing rewritten as V40 32-byte framing; Edition B reference date/timestamp framing removed.
+- Mission: V40 reference date reconstructed from Edition B packet-header reference date for 20 Mission segment(s).
+- Segment type numbering: Edition B Test/Status 7->legacy 10, Processing History 8->12, Platform Location 9->13. Other enumeration values are preserved as-is; no platform/sensor enum translation is invented.
+- Dwell/Target Reports: re-encoded using V40 field widths/scales. Quantized values: height=0, SNR=0, RCS=0.
+
+LOSS_CLASSIFICATION
+exact_or_semantic_preservation=packet identity/security enums/platform and sensor enum values where representable
+representation_changed=Edition B framing and renumbered common segment types
+precision_reduced=expanded target height/SNR/RCS fields as counted above
+dropped_but_externally_preserved=Packet Security
+dropped=Edition-B-only HRR and Maritime Mode when present

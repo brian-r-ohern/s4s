@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+name: precision_targeting_profile
+status: implemented
+segment_type: 2
+existence_masks:
+  editions_1_2: "0xff3fffff9ffe0000"
+  editions_3_a_with_rcs: "0xff3fffff9fff0000"
+source_evidence:
+  - test-data/4607/Ed_1_pr_scenario_10tgts_precisionTargetingMask.4607
+  - test-data/4607/Ed_2_pr_scenario_10tgts_precisionTargetingMask.4607
+  - test-data/4607/Ed_3_pr_scenario_10tgts_precisionTargetingMaskPlusRCS.4607
+  - test-data/4607/Ed_4_pr_scenario_10tgts_precisionTargetingMaskPlusRCS.4607
+implemented_fields:
+  dwell: [D2, D3, D4, D5, D6, D7, D8, D9, D12, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31]
+  target_report: [D32.1, D32.2, D32.3, D32.6, D32.7, D32.8, D32.9, D32.10, D32.11, D32.12, D32.13, D32.14, D32.15, D32.16, D32.17]
+  editions_3_a_extension: [D32.18]
+notes:
+  - Editions 3 and A public samples add D32.18 radar cross section to the precision-targeting mask.
+  - Numeric API values use degrees, metres, seconds, metres per second, and dB/dBsm where practical.

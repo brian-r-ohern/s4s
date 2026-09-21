@@ -1,0 +1,23 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<s4774:originatorConfidentialityLabel
+    xmlns:s4774="urn:nato:stanag:4774:confidentialitymetadatalabel:1:0"
+    ReviewDateTime="2027-08-20T00:00:00Z">
+
+  <s4774:ConfidentialityInformation>
+    <s4774:PolicyIdentifier>NATO</s4774:PolicyIdentifier>
+    <s4774:Classification>UNCLASSIFIED</s4774:Classification>
+
+    <s4774:Category TagName="Context" Type="PERMISSIVE">
+      <s4774:GenericValue>NATO</s4774:GenericValue>
+      <s4774:GenericValue>Releasable</s4774:GenericValue>
+    </s4774:Category>
+
+    <s4774:Category TagName="Releasable To" Type="PERMISSIVE">
+      <s4774:GenericValue>NATO</s4774:GenericValue>
+      <s4774:GenericValue>USA</s4774:GenericValue>
+    </s4774:Category>
+  </s4774:ConfidentialityInformation>
+
+  <s4774:CreationDateTime>2026-08-20T00:00:00Z</s4774:CreationDateTime>
+</s4774:originatorConfidentialityLabel>
+<?xml version="1.1" encoding="UTF-8"?>

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+edition: B
+version: 1
+status: draft
+existence_mask_bytes: 8
+notes:
+  - D6 Dwell Time is optional.
+  - When D5 is zero, target-report fields D32.1-D32.18 are treated as absent even if mask bits are set.
+target_report_changes_from_edition_a:
+  D32.6:
+    name: Geodetic Height
+    bytes: 4
+    form: S32
+    scale: centimeters
+  D32.9:
+    name: Target SNR
+    bytes: 2
+    form: S16
+    scale: dB/100
+  D32.18:
+    name: Target Radar Cross Section
+    bytes: 2
+    form: S16
+    scale: dBsm/100

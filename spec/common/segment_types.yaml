@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+name: segment_type_registry
+wire_type: enum8
+status: verified-common-registry
+unknown_policy: preserve
+values:
+  1: mission
+  2: dwell
+  3: hrr
+  4: range_doppler
+  5: job_definition
+  6: free_text
+  7: low_reflectivity_index
+  8: group
+  9: attached_target
+  10: test_and_status
+  11: system_specific
+  12: processing_history
+  13: platform_location
+  101: job_request
+  102: job_acknowledge
+registry:
+  - {value: 1, id: mission, display_name: Mission Segment}
+  - {value: 2, id: dwell, display_name: Dwell Segment}
+  - {value: 3, id: hrr, display_name: HRR Segment}
+  - {value: 4, id: range_doppler, display_name: Range-Doppler Segment}
+  - {value: 5, id: job_definition, display_name: Job Definition Segment}
+  - {value: 6, id: free_text, display_name: Free Text Segment}
+  - {value: 7, id: low_reflectivity_index, display_name: Low Reflectivity Index Segment}
+  - {value: 8, id: group, display_name: Group Segment}
+  - {value: 9, id: attached_target, display_name: Attached Target Segment}
+  - {value: 10, id: test_and_status, display_name: Test and Status Segment}
+  - {value: 11, id: system_specific, display_name: System-Specific Segment}
+  - {value: 12, id: processing_history, display_name: Processing History Segment}
+  - {value: 13, id: platform_location, display_name: Platform Location Segment}
+  - {value: 101, id: job_request, display_name: Job Request Segment}
+  - {value: 102, id: job_acknowledge, display_name: Job Acknowledge Segment}
+notes:
+  - This records every named value in the common registry reviewed for the supported promulgated profiles.
+  - Edition profiles determine whether a registry value is defined, reserved, deprecated, or extension-controlled.
+  - Values not listed here remain unknown and must be preserved by readers.

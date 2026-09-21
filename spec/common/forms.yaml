@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+status: preliminary
+forms:
+  alphanumeric:
+    description: Fixed-width Basic Character Set text; padding and permitted characters are profile-specific.
+  enum8:
+    storage: uint8
+  flags16:
+    storage: uint16
+    byte_order: big-endian
+  uint8: {bits: 8, signed: false}
+  uint16: {bits: 16, signed: false, byte_order: big-endian}
+  uint24: {bits: 24, signed: false, byte_order: big-endian}
+  uint32: {bits: 32, signed: false, byte_order: big-endian}
+  uint64: {bits: 64, signed: false, byte_order: big-endian}
+  int8: {bits: 8, signed: true}
+  int16: {bits: 16, signed: true, byte_order: big-endian}
+  int24: {bits: 24, signed: true, byte_order: big-endian}
+  int32: {bits: 32, signed: true, byte_order: big-endian}
+  int64: {bits: 64, signed: true, byte_order: big-endian}
+notes:
+  - Scaled binary decimals, binary angles, reserved values, and unavailable-value conventions remain to be transcribed in the primitive-encoding work package.

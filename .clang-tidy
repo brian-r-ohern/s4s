@@ -1,0 +1,19 @@
+Checks: >
+  bugprone-*,
+  performance-*,
+  portability-*,
+  modernize-*,
+  readability-braces-around-statements,
+  readability-implicit-bool-conversion,
+  readability-qualified-auto,
+  -bugprone-easily-swappable-parameters,
+  -modernize-use-trailing-return-type,
+  -portability-avoid-pragma-once,
+  -readability-identifier-length,
+  -readability-magic-numbers
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*[\\/]cpp[\\/]include[\\/].*'
+FormatStyle: file
+ExtraArgs:
+  - '-std=c++20'

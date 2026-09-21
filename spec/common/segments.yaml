@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+status: provisional
+segment_types:
+  1: mission
+  2: dwell
+  3: hrr
+  4: reserved_4
+  5: job_definition
+  6: free_text
+  7: low_reflectivity_index
+  8: group
+  9: attached_target
+  10: test_and_status
+  11: system_specific
+  12: processing_history
+  13: platform_location
+  101: job_request
+  102: job_acknowledge

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+edition: B
+version: 1
+status: draft
+segment_header_bytes: 5
+segment_types:
+  1: MISSION
+  2: DWELL
+  3: HRR
+  4: MARITIME_MODE
+  5: JOB_DEFINITION
+  6: FREE_TEXT
+  7: TEST_AND_STATUS
+  8: PROCESSING_HISTORY
+  9: PLATFORM_LOCATION
+  101: JOB_REQUEST
+  102: JOB_ACKNOWLEDGE
+  103: PACKET_SECURITY
+reserved:
+  - 10-100
+  - 104-127
+extensions:
+  - 128-255

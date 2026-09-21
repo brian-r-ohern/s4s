@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: Apache-2.0
+package org.stanag4607;
+public record TargetReport(Integer mtiReportIndex,Double latitudeDeg,Double longitudeDeg,Short deltaLatitude,Short deltaLongitude,Double geodeticHeightM,Double lineOfSightVelocityMps,Double wrapVelocityMps,Double snrDb,Integer classification,Integer classificationProbabilityPct,Double slantRangeUncertaintyM,Double crossRangeUncertaintyM,Integer heightUncertaintyM,Double radialVelocityUncertaintyMps,Integer truthTagApplication,Long truthTagEntity,Double radarCrossSectionDbsm,byte[] raw){public TargetReport{raw=raw.clone();}@Override public byte[]raw(){return raw.clone();}}

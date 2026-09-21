@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+profile_id: edition3
+edition: 3
+version_ids: ["30"]
+status: semantic_implemented_dwell_target_sample_verified
+packet_header: ../../common/packet_header.yaml
+segment_header: ../../common/segment_header.yaml
+segment_types: ../../common/segment_types.yaml
+dwell_existence_mask: ../../common/dwell_existence_mask.yaml
+semantic_overrides:
+  security_scope_term: packet
+  nato_digraph_guidance: XN

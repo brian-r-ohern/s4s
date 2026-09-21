@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+name: packet_header
+size_bytes: 32
+byte_order: big-endian
+status: verified
+fields:
+  - {id: P1, name: version_id, offset: 0, size: 2, form: alphanumeric, requirement: mandatory}
+  - {id: P2, name: packet_size, offset: 2, size: 4, form: uint32, requirement: mandatory, units: bytes, minimum: 32}
+  - {id: P3, name: nationality, offset: 6, size: 2, form: alphanumeric, requirement: mandatory}
+  - {id: P4, name: security_classification, offset: 8, size: 1, form: enum8, requirement: mandatory, values: {1: top_secret, 2: secret, 3: confidential, 4: restricted, 5: unclassified}, unknown_policy: preserve}
+  - {id: P5, name: security_classification_system, offset: 9, size: 2, form: alphanumeric, requirement: mandatory}
+  - {id: P6, name: security_code, offset: 11, size: 2, form: flags16, requirement: mandatory, unknown_bits_policy: preserve}
+  - {id: P7, name: exercise_indicator, offset: 13, size: 1, form: enum8, requirement: mandatory, values: {0: operation_real, 1: operation_simulated, 2: operation_synthesized, 128: exercise_real, 129: exercise_simulated, 130: exercise_synthesized}, unknown_policy: preserve}
+  - {id: P8, name: platform_id, offset: 14, size: 10, form: alphanumeric, requirement: mandatory}
+  - {id: P9, name: mission_id, offset: 24, size: 4, form: uint32, requirement: mandatory}
+  - {id: P10, name: job_id, offset: 28, size: 4, form: uint32, requirement: mandatory}
+constraints:
+  - packet_size_includes_header
+  - packet_size_must_be_at_least_header_size
+
+implementation:
+  typed_model: true
+  raw_header_preserved: true
+  unknown_enum_values_preserved: true
+  languages: [python, cpp, java]

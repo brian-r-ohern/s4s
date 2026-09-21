@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+name: segment_header
+size_bytes: 5
+byte_order: big-endian
+status: verified
+fields:
+  - {id: S1, name: segment_type, offset: 0, size: 1, form: enum8, requirement: mandatory}
+  - {id: S2, name: segment_size, offset: 1, size: 4, form: uint32, requirement: mandatory, units: bytes, minimum: 5}
+constraints:
+  - segment_size_includes_header
+  - segment_must_fit_in_parent_packet
+
+implementation:
+  typed_model: true
+  raw_header_preserved: true
+  raw_segment_preserved: true
+  unknown_segment_types_preserved: true
+  declared_size_walker: true
+  exact_packet_partition_required: true
+  languages: [python, cpp, java]
