@@ -8,7 +8,7 @@ class PacketHeaderTest {
     var h=PacketHeader.decode(RAW); assertEquals("11",h.versionId()); assertEquals(127,h.packetSize());
     assertEquals("US",h.nationality()); assertEquals(SecurityClassification.UNCLASSIFIED,h.securityClassification().orElseThrow());
     assertEquals("US",h.securityClassificationSystem()); assertEquals(0,h.securityCode());
-    assertEquals(ExerciseIndicator.EXERCISE,h.exerciseIndicator().orElseThrow()); assertEquals("Test Data",h.platformId());
+    assertEquals(ExerciseIndicator.EXERCISE_SIMULATED,h.exerciseIndicator().orElseThrow()); assertEquals("Test Data",h.platformId());
     assertEquals(1,h.missionId()); assertEquals(1,h.jobId()); assertArrayEquals(RAW,h.raw());
   }
   @Test void preservesUnknownEnums(){

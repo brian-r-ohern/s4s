@@ -27,8 +27,10 @@ class DumpSummaryTest {
 
   private static String value(String json, String key) {
     var matcher = Pattern.compile("\\\"" + key + "\\\":([^,}]+)").matcher(json);
-    assertTrue(matcher.find(), "missing key " + key);
-    return matcher.group(1);
+    String result = null;
+    while (matcher.find()) result = matcher.group(1);
+    assertNotNull(result, "missing key " + key);
+    return result;
   }
 
   @Test void summaryMatchesDetailedAggregatesWithoutPacketTree() {

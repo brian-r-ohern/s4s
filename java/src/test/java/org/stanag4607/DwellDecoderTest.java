@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 class DwellDecoderTest {
  @Test void decodesPrecisionTargetingProfile() throws Exception {
-   byte[] bytes=Files.readAllBytes(Path.of("test-data/4607/Ed_1_pr_scenario_10tgts_precisionTargetingMask.4607"));
+   byte[] bytes=Files.readAllBytes(Path.of("../test-data/4607/Ed_1_pr_scenario_10tgts_precisionTargetingMask.4607"));
    var packets=PacketReader.readAll(bytes); boolean first=true, found=false;
    for(var packet:packets) for(var segment:packet.segments()) {
      if(segment.header().segmentTypeWireValue()!=2) continue;
