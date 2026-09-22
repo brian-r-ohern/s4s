@@ -11,7 +11,7 @@ from .reader import (
     parse_packet_header, parse_segment_header, read_packets, walk_segments,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "ExerciseIndicator", "FormatError", "PACKET_HEADER_SIZE", "Packet",

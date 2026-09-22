@@ -223,7 +223,7 @@ endif()
 file(WRITE "${STAGE_DIR}/DISTRO_MANIFEST.txt"
   "S4S Toolkit distribution manifest\n"
   "version=${EXPECTED_VERSION}\n"
-  "release_status=S4S Toolkit V1.0.0 release distribution\n"
+  "release_status=S4S Toolkit V1.0.1 release distribution\n"
   "platform=${PLATFORM}\n"
   "architecture=${ARCHITECTURE}\n"
   "build_type=Release\n"

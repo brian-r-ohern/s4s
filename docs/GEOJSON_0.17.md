@@ -5,7 +5,7 @@ The three filter applications can emit the filtered result as an RFC 7946 GeoJSO
 ```text
 stanag4607-filter input.4607 -o result.geojson --output-format geojson [filters]
 stanag4607-filter input.4607 -o result.geojson --output-format geojson [filters]
-java -jar stanag4607-filter-1.0.0.jar input.4607 -o result.geojson --output-format geojson [filters]
+java -jar stanag4607-filter-1.0.1.jar input.4607 -o result.geojson --output-format geojson [filters]
 ```
 
 `stanag4607` remains the default output format. All existing header, time, spatial, SNR, radial-velocity, and empty-Dwell filters run before projection. The GeoJSON step additionally applies the requested time window to NAV observations, whose timestamps are carried in Platform Location Segments rather than Dwells.

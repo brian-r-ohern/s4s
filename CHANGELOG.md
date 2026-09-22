@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 - Unreleased
+## 1.0.1 - 2026-09-22
 
 - Add public, field-named C++ existence-mask constants and composition helpers
   for Dwell D1, Job Definition J1, HRR H1, and Maritime Mode MM1.
@@ -12,6 +12,9 @@
   unconditionally, and correct raw-dump H34 field identifiers.
 - Add compile-time mapping coverage, custom-mask round trips, repeated-record
   coverage, and reserved-bit rejection tests.
+- Add reproducible tagged-source ZIP packaging with SHA-256 output.
+- Replace repeated C++ primitive-width literals with scoped compile-time
+  constants without changing encoded behavior.
 
 ## 1.0.0 - 2026-09-21
 

@@ -23,7 +23,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public final class Dump {
-  public static final String TOOLKIT_VERSION = "1.0.0";
+  public static final String TOOLKIT_VERSION = "1.0.1";
   private Dump() {}
 
   private static String segmentName(PacketHeader header,int type) { return PacketReader.segmentTypeName(header.versionId(),type,header.framingFamily()); }

@@ -17,7 +17,7 @@
 #include <vector>
 using namespace stanag4607;
 namespace {
-constexpr const char* VERSION="1.0.0";
+constexpr const char* VERSION="1.0.1";
 struct Opt{std::string in,out,target="40",pss,report;};
 std::vector<uint8_t> rf(const std::string&p){std::ifstream f(p,std::ios::binary);if(!f)throw std::runtime_error("cannot open input file: "+p);return {std::istreambuf_iterator<char>(f),{}};}
 void wf(const std::string&p,const std::vector<uint8_t>&b){std::ofstream f(p,std::ios::binary);if(!f)throw std::runtime_error("cannot open output file: "+p);f.write((const char*)b.data(),b.size());}

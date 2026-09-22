@@ -2,7 +2,7 @@
 
 ## Current V1 policy and release documents
 
-- `../README.md` — project overview and current V1.0.0 release status
+- `../README.md` — project overview and current V1.0.1 release status
 - `../ROADMAP.md` — completed foundation, V1 gates, limitations, and post-V1 direction
 - `../SUPPORTED_EDITIONS.md` — V1 edition, segment, application, runtime, and platform matrix
 - `API_COMPATIBILITY_1.0.md` — stable API and compatibility contract

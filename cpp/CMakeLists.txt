@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.20)
-project(stanag4607 VERSION 1.0.0 LANGUAGES CXX)
+project(stanag4607 VERSION 1.0.1 LANGUAGES CXX)
 add_library(stanag4607 src/model.cpp src/primitives.cpp src/dwell.cpp src/segments.cpp src/writer.cpp src/validation.cpp
   src/time_order.cpp src/geojson.cpp)
 target_include_directories(stanag4607 PUBLIC include)
