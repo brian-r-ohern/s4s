@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>org.stanag4607</groupId><artifactId>stanag4607</artifactId><version>1.0.0</version>
+  <groupId>org.stanag4607</groupId><artifactId>stanag4607</artifactId><version>1.0.1</version>
   <name>STANAG 4607 Software Toolkit</name>
   <description>Independent version-aware STANAG 4607 toolkit</description>
   <developers><developer><name>Brian R. O'Hern</name><email>brian.r.ohern@gmail.com</email><roles><role>author</role><role>maintainer</role></roles></developer></developers>

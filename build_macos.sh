@@ -32,7 +32,7 @@ ctest --test-dir "$BUILD" --output-on-failure
 "$BUILD/stanag4607-filter" --version
 
 if [ "$MAKE_GOLD" -eq 1 ]; then
-  cmake -DROOT="$ROOT" -DBIN_DIR="$BUILD" -DEXE_SUFFIX="" -DEXPECTED_VERSION=1.0.0 \
+  cmake -DROOT="$ROOT" -DBIN_DIR="$BUILD" -DEXE_SUFFIX="" -DEXPECTED_VERSION=1.0.1 \
     -P "$ROOT/cmake/make_distro_gold.cmake"
 fi
 
@@ -44,7 +44,7 @@ if [ "$DISTRO" -eq 1 ]; then
     -DPLATFORM="macos-$(uname -m)" \
     -DARCHITECTURE="$(uname -m)" \
     -DEXE_SUFFIX="" \
-    -DEXPECTED_VERSION=1.0.0 \
+    -DEXPECTED_VERSION=1.0.1 \
     -DUNIX_PERMISSIONS=ON \
     -P "$ROOT/cmake/distro.cmake"
 fi

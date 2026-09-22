@@ -39,13 +39,13 @@ if errorlevel 1 exit /b 1
 if errorlevel 1 exit /b 1
 if "%MAKE_GOLD%"=="1" (
   cmake -DROOT="%ROOT:~0,-1%" -DBIN_DIR="%BUILD%" -DEXE_SUFFIX=.exe ^
-    -DEXPECTED_VERSION=1.0.0 -P "%ROOT%cmake\make_distro_gold.cmake"
+    -DEXPECTED_VERSION=1.0.1 -P "%ROOT%cmake\make_distro_gold.cmake"
   if errorlevel 1 exit /b 1
 )
 if "%DISTRO%"=="1" (
   cmake -DROOT="%ROOT:~0,-1%" -DBUILD_DIR="%BUILD%" -DBIN_DIR="%BUILD%" ^
     -DPLATFORM=win11-gcc-x86_64 -DARCHITECTURE=x86_64 -DEXE_SUFFIX=.exe ^
-    -DEXPECTED_VERSION=1.0.0 -DUNIX_PERMISSIONS=OFF -P "%ROOT%cmake\distro.cmake"
+    -DEXPECTED_VERSION=1.0.1 -DUNIX_PERMISSIONS=OFF -P "%ROOT%cmake\distro.cmake"
   if errorlevel 1 exit /b 1
 )
 exit /b 0

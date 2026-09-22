@@ -52,7 +52,7 @@ def main()->int:
 Example:
   stanag4607-sort input.4607 -o sorted.4607
 ''')
-    ap.add_argument('--version',action='version',version='stanag4607-sort 1.0.0'); ap.add_argument('input',help='input STANAG 4607 file');ap.add_argument('-o','--output',required=True,help='output STANAG 4607 file');args=ap.parse_args()
+    ap.add_argument('--version',action='version',version='stanag4607-sort 1.0.1'); ap.add_argument('input',help='input STANAG 4607 file');ap.add_argument('-o','--output',required=True,help='output STANAG 4607 file');args=ap.parse_args()
     packets=read_packets(args.input); keyed=effective_times(packets)
     ordered=sorted(keyed,key=lambda x:(x[0] is None,x[0] if x[0] is not None else 0,x[1]))
     Path(args.output).write_bytes(encode_packets((x[2] for x in ordered),preserve_raw=True))

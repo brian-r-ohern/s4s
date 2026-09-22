@@ -24,7 +24,7 @@ Examples:
   stanag4607-convert input.4607 --to 30 -o output.4607
   stanag4607-convert input.4607 --to 50 -o edition-b.4607
 ''')
-    ap.add_argument('--version',action='version',version='stanag4607-convert 1.0.0'); ap.add_argument('input',help='input STANAG 4607 file'); ap.add_argument('-o','--output',required=True,help='output STANAG 4607 file'); ap.add_argument('--to',required=True,dest='target',metavar='VV',help='target two-character Version ID')
+    ap.add_argument('--version',action='version',version='stanag4607-convert 1.0.1'); ap.add_argument('input',help='input STANAG 4607 file'); ap.add_argument('-o','--output',required=True,help='output STANAG 4607 file'); ap.add_argument('--to',required=True,dest='target',metavar='VV',help='target two-character Version ID')
     args=ap.parse_args(); packets=read_packets(args.input); versions={p.header.version_id for p in packets}
     try:
         if args.target.startswith('5'):

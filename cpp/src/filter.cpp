@@ -24,7 +24,7 @@
 #include <vector>
 using namespace stanag4607;
 namespace {
-constexpr const char* VERSION="1.0.0"; constexpr double EARTH=6371008.8;
+constexpr const char* VERSION="1.0.1"; constexpr double EARTH=6371008.8;
 struct Opt{std::vector<std::string> inputs;std::string in,out,out_basename,platform,set_platform,set_plan,set_nat,set_text,set_file;std::optional<uint32_t> mission,job,set_mission,set_job;std::optional<int> set_cls,syntax;std::string set_version,output_format="stanag4607";std::optional<double> snrmin,snrmax,rmin,rmax,radius;std::optional<std::pair<double,double>> point,ul,lr;std::optional<long long> start,end;bool noempty=false;bool time_sort=false;std::string packetization="streaming";uint32_t packet_max_size=65535;};
 std::vector<uint8_t> rf(const std::string&p){std::ifstream f(p,std::ios::binary|std::ios::ate);if(!f)throw std::runtime_error("cannot open input file: "+p);const auto end=f.tellg();if(end<0)throw std::runtime_error("cannot determine input size: "+p);std::vector<uint8_t>b(static_cast<std::size_t>(end));f.seekg(0);if(!b.empty()&&!f.read(reinterpret_cast<char*>(b.data()),static_cast<std::streamsize>(b.size())))throw std::runtime_error("cannot read input file: "+p);return b;} void wf(const std::string&p,const std::vector<uint8_t>&b){std::ofstream f(p,std::ios::binary);if(!f)throw std::runtime_error("cannot open output file: "+p);f.write((const char*)b.data(),b.size());}
 std::pair<double,double> ll(const std::string&s){auto c=s.find(',');if(c==std::string::npos)throw std::runtime_error("coordinate must be LAT,LON");return {std::stod(s.substr(0,c)),std::stod(s.substr(c+1))};}

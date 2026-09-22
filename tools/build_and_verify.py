@@ -54,10 +54,10 @@ def build_java() -> None:
     shutil.copy2(ROOT / "NOTICE", metadata / "NOTICE")
     manifest = ROOT / "build/java/MANIFEST.MF"
     manifest.write_text("Main-Class: org.stanag4607.Dump\n", encoding="utf-8")
-    run(["jar", "cfm", "build/stanag4607-1.0.0.jar", "build/java/MANIFEST.MF", "-C", "build/java", "."])
+    run(["jar", "cfm", "build/stanag4607-1.0.1.jar", "build/java/MANIFEST.MF", "-C", "build/java", "."])
     filter_manifest = ROOT / "build/java/FILTER.MF"
     filter_manifest.write_text("Main-Class: org.stanag4607.Filter\n", encoding="utf-8")
-    run(["jar", "cfm", "build/stanag4607-filter-1.0.0.jar", "build/java/FILTER.MF", "-C", "build/java", "."])
+    run(["jar", "cfm", "build/stanag4607-filter-1.0.1.jar", "build/java/FILTER.MF", "-C", "build/java", "."])
 
 
 def verify_csv_json() -> None:

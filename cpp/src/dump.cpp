@@ -104,7 +104,7 @@ std::vector<std::uint8_t> read_file(const std::string& path) {
   return {std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>()};
 }
 
-constexpr const char* TOOLKIT_VERSION = "1.0.0";
+constexpr const char* TOOLKIT_VERSION = "1.0.1";
 
 bool supports_dwell_semantics(const std::string& version_id, const std::string& framing_family) {
   if (framing_family == "edition-b") return version_id.size() == 2 && version_id[0] == '5';

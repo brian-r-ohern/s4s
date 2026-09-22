@@ -2,7 +2,7 @@
 
 ## Status
 
-This document describes the additive C++ API planned for S4S Toolkit V1.0.1.
+This document describes the additive C++ API introduced in S4S Toolkit V1.0.1.
 The API replaces application-facing bit-position arithmetic with field names
 while preserving the integer masks used by the V1.0 data models and wire
 codecs.

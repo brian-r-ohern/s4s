@@ -21,7 +21,7 @@ Normative STANAG 4607 publications should be obtained from the [NATO Standardiza
 
 ChatGPT by OpenAI was used as a development assistant during development of this project. See [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for details.
 
-> **Project status:** S4S Toolkit V1.0.0 is the first stable release. It includes context-aware time sorting, conservative Edition B Packet Header timestamp derivation, cross-language BCS normalization, simplified native executable names, optimized Java/Python dump-summary paths, and qualified reproducible native distribution packaging.
+> **Project status:** S4S Toolkit V1.0.1 is the current stable release. It includes context-aware time sorting, conservative Edition B Packet Header timestamp derivation, cross-language BCS normalization, simplified native executable names, optimized Java/Python dump-summary paths, and qualified reproducible native distribution packaging.
 
 The V1.0.0 verification record and retained pre-release evidence are in [docs/V1_VERIFICATION.md](docs/V1_VERIFICATION.md).
 
@@ -113,7 +113,7 @@ ctest --test-dir build/cpp --output-on-failure
 
 ```bash
 mvn -f java/pom.xml test
-java -jar release-artifacts/stanag4607-1.0.0.jar --format csv test-data/4607/Ed_1_pr_scenario_10tgts_precisionTargetingMask.4607
+java -jar release-artifacts/stanag4607-1.0.1.jar --format csv test-data/4607/Ed_1_pr_scenario_10tgts_precisionTargetingMask.4607
 ```
 
 ### Filter / editor
@@ -135,7 +135,7 @@ The filter/editor is now available in Python, C++ and Java:
 ```bash
 PYTHONPATH=python/src python -m stanag4607.filter_cli input.4607 -o output.4607 --snr-min 12
 ./build/cpp/stanag4607-filter input.4607 -o output.4607 --snr-min 12
-java -jar release-artifacts/stanag4607-filter-1.0.0.jar input.4607 -o output.4607 --snr-min 12
+java -jar release-artifacts/stanag4607-filter-1.0.1.jar input.4607 -o output.4607 --snr-min 12
 ```
 
 All three support one-way up-conversion to Edition B with `--set-version 50`. Conservative Edition-B-to-V40 down-conversion is a separate C++ application because it requires explicit loss accounting and Packet Security preservation. See `docs/FILTER_EDITOR_0.15.md`, `docs/EDITION_B_UPCONVERSION_0.15.md`, and `docs/DOWNCONVERSION_0.16.md`.
@@ -274,7 +274,7 @@ The dump applications accept multiple files and wildcard patterns. Quoting the w
 ```sh
 stanag4607-dump --summary "*.4607"
 python -m stanag4607.cli --summary "*.4607"
-java -jar release-artifacts/stanag4607-1.0.0.jar --summary "*.4607"
+java -jar release-artifacts/stanag4607-1.0.1.jar --summary "*.4607"
 ```
 
 
@@ -319,7 +319,7 @@ All three dump applications support `--dwell-masks` (alias `--dwell-mask-summary
 ```sh
 stanag4607-dump --dwell-masks --format csv "../bulk/*.4607"
 python -m stanag4607.cli --dwell-masks --format csv "../bulk/*.4607"
-java -jar release-artifacts/stanag4607-1.0.0.jar --dwell-masks --format csv "../bulk/*.4607"
+java -jar release-artifacts/stanag4607-1.0.1.jar --dwell-masks --format csv "../bulk/*.4607"
 ```
 
 See `docs/DWELL_MASK_SUMMARY_0.16.4.md`.

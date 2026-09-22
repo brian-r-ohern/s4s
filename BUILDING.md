@@ -1,4 +1,4 @@
-# Building the S4S Toolkit V1.0.0
+# Building the S4S Toolkit V1.0.1
 
 The native library and applications require CMake 3.20 or newer and a C++20 compiler. Development builds use `RelWithDebInfo`: optimized code is retained while symbols remain available for profiling and defect investigation.
 
@@ -27,8 +27,8 @@ The distro mode uses the staged applications to perform frozen filter, dump,
 and down-conversion checks; compares the outputs byte for byte; validates the
 generated files; verifies application versions and Unix executable permissions;
 and writes a manifest, file hashes, the ZIP, and a separate ZIP hash under
-`dist/`. Any failed prerequisite prevents archive creation. V1.0.0 packages use
-the final name `stanag4607-software-toolkit-v1.0.0-<platform>.zip`. The earlier
+`dist/`. Any failed prerequisite prevents archive creation. V1.0.1 packages use
+the final name `stanag4607-software-toolkit-v1.0.1-<platform>.zip`. The earlier
 v0.17.5 `distro-test` archives remain retained qualification evidence. See
 `docs/CR-BUILD-001.md` and `release-tests/README.md`.
 

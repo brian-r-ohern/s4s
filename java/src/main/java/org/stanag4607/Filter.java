@@ -2,7 +2,7 @@
 package org.stanag4607;
 import java.io.*;import java.nio.charset.StandardCharsets;import java.nio.file.*;import java.time.*;import java.util.*;
 public final class Filter{
- static final String VERSION="1.0.0";static final double EARTH=6371008.8;
+ static final String VERSION="1.0.1";static final double EARTH=6371008.8;
  static final class O{String in,out,platform,setPlatform,setPlan,setNat,setText,setFile,setVersion,outputFormat="stanag4607";Long mission,job,setMission,setJob;Integer setCls,syntax;Double snrMin,snrMax,rMin,rMax,radius;double[]point,ul,lr;Long start,end;boolean noEmpty;}
  static void help(){System.out.println("""
 stanag4607-filter-java %s
