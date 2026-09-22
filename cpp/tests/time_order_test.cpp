@@ -2,6 +2,7 @@
 #include "stanag4607/time_order.hpp"
 #include "stanag4607/writer.hpp"
 #include "stanag4607/dwell.hpp"
+#include "stanag4607/existence_masks.hpp"
 #include "stanag4607/segments.hpp"
 #include <cassert>
 #include <cstdint>
@@ -11,9 +12,9 @@ using namespace stanag4607;
 static Segment seg(std::uint8_t type,std::vector<std::uint8_t> payload){Segment s;s.header.segment_type=static_cast<SegmentType>(type);s.header.segment_size=static_cast<std::uint32_t>(payload.size()+5);s.payload=std::move(payload);return s;}
 static Packet base_legacy(){Packet p;p.header.version_id="30";p.header.framing_family="legacy";p.header.platform_id="PLAT";p.header.mission_id=7;p.header.job_id=9;return p;}
 static Packet mission(std::string platform="PLAT",std::uint32_t mission_id=7,std::uint32_t job_id=9,unsigned day=2){auto p=base_legacy();p.header.platform_id=std::move(platform);p.header.mission_id=mission_id;p.header.job_id=job_id;MissionSegment m;m.mission_plan="M";m.flight_plan="F";m.platform_configuration="CFG";m.reference_year=2026;m.reference_month=9;m.reference_day=day;p.segments.push_back(seg(1,encode_mission_segment(m,false,false)));return p;}
-static Packet dwell(std::uint32_t ms){auto p=base_legacy();DwellSegment d;d.existence_mask=(std::uint64_t{1}<<59);d.dwell_time_ms=ms;p.segments.push_back(seg(2,encode_dwell_segment(d,"30",false)));return p;}
+static Packet dwell(std::uint32_t ms){auto p=base_legacy();DwellSegment d;d.existence_mask=dwell_mask::d6_dwell_time;d.dwell_time_ms=ms;p.segments.push_back(seg(2,encode_dwell_segment(d,"30",false)));return p;}
 static Packet context_dwell(std::string platform,std::uint32_t mission_id,std::uint32_t job_id,std::uint32_t ms){auto p=dwell(ms);p.header.platform_id=std::move(platform);p.header.mission_id=mission_id;p.header.job_id=job_id;return p;}
-static Packet edition_b_dwell(std::uint32_t header_ms,std::uint32_t dwell_ms){Packet p;p.header.version_id="50";p.header.framing_family="edition-b";p.header.platform_id="BPLAT";p.header.mission_id=8;p.header.job_id=4;p.header.reference_year=2026;p.header.reference_month=9;p.header.reference_day=2;p.header.timestamp_ms=header_ms;DwellSegment d;d.existence_mask=(std::uint64_t{1}<<59);d.dwell_time_ms=dwell_ms;p.segments.push_back(seg(2,encode_dwell_segment(d,"50",false)));return p;}
+static Packet edition_b_dwell(std::uint32_t header_ms,std::uint32_t dwell_ms){Packet p;p.header.version_id="50";p.header.framing_family="edition-b";p.header.platform_id="BPLAT";p.header.mission_id=8;p.header.job_id=4;p.header.reference_year=2026;p.header.reference_month=9;p.header.reference_day=2;p.header.timestamp_ms=header_ms;DwellSegment d;d.existence_mask=dwell_mask::d6_dwell_time;d.dwell_time_ms=dwell_ms;p.segments.push_back(seg(2,encode_dwell_segment(d,"50",false)));return p;}
 static Packet untimed(){auto p=base_legacy();FreeTextSegment f;f.originator_id="A";f.recipient_id="B";f.text="note";p.segments.push_back(seg(6,encode_free_text_segment(f,false)));return p;}
 int main(){
   {

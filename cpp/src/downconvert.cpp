@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "stanag4607/model.hpp"
 #include "stanag4607/dwell.hpp"
+#include "stanag4607/existence_masks.hpp"
 #include "stanag4607/segments.hpp"
 #include "stanag4607/writer.hpp"
 #include <algorithm>
@@ -60,7 +61,7 @@ int main(int ac,char**av){try{auto o=args(ac,av);auto bytes=rf(o.in);auto ps=rea
    if(t==4){st.maritime++;dropped_types[t]++;continue;}
    if(t==1){auto m=decode_mission_segment(s.payload,true,false);if(p.header.reference_year&&p.header.reference_month&&p.header.reference_day){m.reference_year=p.header.reference_year;m.reference_month=p.header.reference_month;m.reference_day=p.header.reference_day;st.mission_dates++;}else throw std::runtime_error("Edition B packet lacks reference date required to reconstruct V40 Mission segment");segs.push_back(sb(1,encode_mission_segment(m,false,false)));continue;}
    if(t==5){auto j=decode_job_definition_segment(s.payload,true,false);segs.push_back(sb(5,job40(j)));continue;}
-   if(t==2){auto d=decode_dwell_segment(s.payload,false,p.header.version_id,p.header.framing_family);if(!(d.existence_mask & (uint64_t{1}<<59))){if(!p.header.timestamp_ms)throw std::runtime_error("Edition B packet lacks timestamp required to reconstruct mandatory V40 Dwell Time");d.existence_mask |= (uint64_t{1}<<59);d.dwell_time_ms=*p.header.timestamp_ms;}st.dwells++;st.targets+=d.target_reports.size();for(const auto&r:d.target_reports){if(r.geodetic_height_m&&std::fabs(*r.geodetic_height_m-q(*r.geodetic_height_m,1.0))>1e-9)st.height_q++;if(r.snr_db&&std::fabs(*r.snr_db-q(*r.snr_db,1.0))>1e-9)st.snr_q++;if(r.radar_cross_section_dbsm&&std::fabs(*r.radar_cross_section_dbsm-q(*r.radar_cross_section_dbsm,2.0))>1e-9)st.rcs_q++;}segs.push_back(sb(2,encode_dwell_segment(d,"40",false)));continue;}
+   if(t==2){auto d=decode_dwell_segment(s.payload,false,p.header.version_id,p.header.framing_family);if(!dwell_mask::contains(d.existence_mask,dwell_mask::d6_dwell_time)){if(!p.header.timestamp_ms)throw std::runtime_error("Edition B packet lacks timestamp required to reconstruct mandatory V40 Dwell Time");d.existence_mask=dwell_mask::with(d.existence_mask,dwell_mask::d6_dwell_time);d.dwell_time_ms=*p.header.timestamp_ms;}st.dwells++;st.targets+=d.target_reports.size();for(const auto&r:d.target_reports){if(r.geodetic_height_m&&std::fabs(*r.geodetic_height_m-q(*r.geodetic_height_m,1.0))>1e-9)st.height_q++;if(r.snr_db&&std::fabs(*r.snr_db-q(*r.snr_db,1.0))>1e-9)st.snr_q++;if(r.radar_cross_section_dbsm&&std::fabs(*r.radar_cross_section_dbsm-q(*r.radar_cross_section_dbsm,2.0))>1e-9)st.rcs_q++;}segs.push_back(sb(2,encode_dwell_segment(d,"40",false)));continue;}
    uint8_t lt=t;if(t==7)lt=10;else if(t==8)lt=12;else if(t==9)lt=13;segs.push_back(sb(lt,s.payload));
  }
  uint32_t size=32;for(auto&b:segs)size+=(uint32_t)b.size();auto legacy_h=p.header;

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.1 - Unreleased
+
+- Add public, field-named C++ existence-mask constants and composition helpers
+  for Dwell D1, Job Definition J1, HRR H1, and Maritime Mode MM1.
+- Use the shared definitions in decode, write, rewrite, validation, and raw-dump
+  paths, removing duplicated numeric bit positions.
+- Reject all four unused low-order Job Definition mask bits in strict mode;
+  V1.0 checked only three of the four bits.
+- Honor the HRR H34.1 magnitude-presence bit instead of consuming a magnitude
+  unconditionally, and correct raw-dump H34 field identifiers.
+- Add compile-time mapping coverage, custom-mask round trips, repeated-record
+  coverage, and reserved-bit rejection tests.
+
 ## 1.0.0 - 2026-09-21
 
 - Declare the first stable S4S Toolkit release and the compatibility boundary

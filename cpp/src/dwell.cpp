@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "stanag4607/dwell.hpp"
+#include "stanag4607/existence_masks.hpp"
 #include "stanag4607/primitives.hpp"
 
 #include <stdexcept>
@@ -25,7 +26,9 @@ class Cursor {
   std::size_t position_{};
 };
 
-bool present(std::uint64_t mask, unsigned bit) { return get_bit(mask, bit); }
+bool present(dwell_mask::Mask mask, dwell_mask::Mask field) {
+  return dwell_mask::contains(mask, field);
+}
 double sa32(std::int64_t raw) { return decode_signed_binary_angle(raw, 32) / 2.0; }
 double sa16(std::int64_t raw) { return decode_signed_binary_angle(raw, 16) / 2.0; }
 double ba32(std::uint64_t raw) { return decode_unsigned_binary_angle(raw, 32); }
@@ -43,63 +46,63 @@ DwellSegment decode_dwell_segment(std::span<const std::uint8_t> payload,
   DwellSegment d;
   d.raw.assign(payload.begin(), payload.end());
   d.existence_mask = c.u(8);
-  if (strict && (d.existence_mask & 0xffffU) != 0U) {
+  if (strict && (d.existence_mask & dwell_mask::spare_bits) != 0U) {
     throw std::invalid_argument("Dwell existence-mask spare bits must be zero");
   }
   const auto m = d.existence_mask;
-  if (present(m,63)) d.revisit_index=static_cast<std::uint16_t>(c.u(2));
-  if (present(m,62)) d.dwell_index=static_cast<std::uint16_t>(c.u(2));
-  if (present(m,61)) { const auto v=c.u(1); if(strict && v>1) throw std::invalid_argument("invalid last-dwell flag"); d.last_dwell_of_revisit=(v!=0); }
-  if (present(m,60)) d.target_report_count=static_cast<std::uint16_t>(c.u(2));
-  if (present(m,59)) d.dwell_time_ms=static_cast<std::uint32_t>(c.u(4));
-  if (present(m,58)) d.sensor_latitude_deg=sa32(c.s(4));
-  if (present(m,57)) d.sensor_longitude_deg=ba32(c.u(4));
-  if (present(m,56)) d.sensor_altitude_m=static_cast<double>(c.s(4))/100.0;
-  if (present(m,55)) d.latitude_scale_deg=sa32(c.s(4));
-  if (present(m,54)) d.longitude_scale_deg=ba32(c.u(4));
-  if (present(m,53)) d.sensor_position_uncertainty_along_track_m=static_cast<double>(c.u(4))/100.0;
-  if (present(m,52)) d.sensor_position_uncertainty_cross_track_m=static_cast<double>(c.u(4))/100.0;
-  if (present(m,51)) d.sensor_position_uncertainty_altitude_m=static_cast<double>(c.u(2))/10.0;
-  if (present(m,50)) d.sensor_track_deg=ba16(c.u(2));
-  if (present(m,49)) d.sensor_speed_mps=static_cast<double>(c.u(4))/1000.0;
-  if (present(m,48)) d.sensor_vertical_velocity_mps=static_cast<double>(c.s(1))/10.0;
-  if (present(m,47)) d.sensor_track_uncertainty_deg=static_cast<std::uint8_t>(c.u(1));
-  if (present(m,46)) d.sensor_speed_uncertainty_mps=static_cast<double>(c.u(2))/1000.0;
-  if (present(m,45)) d.sensor_vertical_velocity_uncertainty_mps=static_cast<double>(c.u(2))/100.0;
-  if (present(m,44)) d.platform_heading_deg=ba16(c.u(2));
-  if (present(m,43)) d.platform_pitch_deg=sa16(c.s(2));
-  if (present(m,42)) d.platform_roll_deg=sa16(c.s(2));
-  if (present(m,41)) d.dwell_area_center_latitude_deg=sa32(c.s(4));
-  if (present(m,40)) d.dwell_area_center_longitude_deg=ba32(c.u(4));
-  if (present(m,39)) d.dwell_area_range_half_extent_km=static_cast<double>(c.u(2))/128.0;
-  if (present(m,38)) d.dwell_area_angle_half_extent_deg=ba16(c.u(2));
-  if (present(m,37)) d.sensor_orientation_heading_deg=ba16(c.u(2));
-  if (present(m,36)) d.sensor_orientation_pitch_deg=sa16(c.s(2));
-  if (present(m,35)) d.sensor_orientation_roll_deg=sa16(c.s(2));
-  if (present(m,34)) d.minimum_detectable_velocity_mps=static_cast<double>(c.u(1))/10.0;
+  if (present(m,dwell_mask::d2_revisit_index)) d.revisit_index=static_cast<std::uint16_t>(c.u(2));
+  if (present(m,dwell_mask::d3_dwell_index)) d.dwell_index=static_cast<std::uint16_t>(c.u(2));
+  if (present(m,dwell_mask::d4_last_dwell_of_revisit)) { const auto v=c.u(1); if(strict && v>1) throw std::invalid_argument("invalid last-dwell flag"); d.last_dwell_of_revisit=(v!=0); }
+  if (present(m,dwell_mask::d5_target_report_count)) d.target_report_count=static_cast<std::uint16_t>(c.u(2));
+  if (present(m,dwell_mask::d6_dwell_time)) d.dwell_time_ms=static_cast<std::uint32_t>(c.u(4));
+  if (present(m,dwell_mask::d7_sensor_position_latitude)) d.sensor_latitude_deg=sa32(c.s(4));
+  if (present(m,dwell_mask::d8_sensor_position_longitude)) d.sensor_longitude_deg=ba32(c.u(4));
+  if (present(m,dwell_mask::d9_sensor_position_altitude)) d.sensor_altitude_m=static_cast<double>(c.s(4))/100.0;
+  if (present(m,dwell_mask::d10_latitude_scale_factor)) d.latitude_scale_deg=sa32(c.s(4));
+  if (present(m,dwell_mask::d11_longitude_scale_factor)) d.longitude_scale_deg=ba32(c.u(4));
+  if (present(m,dwell_mask::d12_sensor_position_uncertainty_along_track)) d.sensor_position_uncertainty_along_track_m=static_cast<double>(c.u(4))/100.0;
+  if (present(m,dwell_mask::d13_sensor_position_uncertainty_cross_track)) d.sensor_position_uncertainty_cross_track_m=static_cast<double>(c.u(4))/100.0;
+  if (present(m,dwell_mask::d14_sensor_position_uncertainty_altitude)) d.sensor_position_uncertainty_altitude_m=static_cast<double>(c.u(2))/10.0;
+  if (present(m,dwell_mask::d15_sensor_track)) d.sensor_track_deg=ba16(c.u(2));
+  if (present(m,dwell_mask::d16_sensor_speed)) d.sensor_speed_mps=static_cast<double>(c.u(4))/1000.0;
+  if (present(m,dwell_mask::d17_sensor_vertical_velocity)) d.sensor_vertical_velocity_mps=static_cast<double>(c.s(1))/10.0;
+  if (present(m,dwell_mask::d18_sensor_track_uncertainty)) d.sensor_track_uncertainty_deg=static_cast<std::uint8_t>(c.u(1));
+  if (present(m,dwell_mask::d19_sensor_speed_uncertainty)) d.sensor_speed_uncertainty_mps=static_cast<double>(c.u(2))/1000.0;
+  if (present(m,dwell_mask::d20_sensor_vertical_velocity_uncertainty)) d.sensor_vertical_velocity_uncertainty_mps=static_cast<double>(c.u(2))/100.0;
+  if (present(m,dwell_mask::d21_platform_orientation_heading)) d.platform_heading_deg=ba16(c.u(2));
+  if (present(m,dwell_mask::d22_platform_orientation_pitch)) d.platform_pitch_deg=sa16(c.s(2));
+  if (present(m,dwell_mask::d23_platform_orientation_roll)) d.platform_roll_deg=sa16(c.s(2));
+  if (present(m,dwell_mask::d24_dwell_area_center_latitude)) d.dwell_area_center_latitude_deg=sa32(c.s(4));
+  if (present(m,dwell_mask::d25_dwell_area_center_longitude)) d.dwell_area_center_longitude_deg=ba32(c.u(4));
+  if (present(m,dwell_mask::d26_dwell_area_range_half_extent)) d.dwell_area_range_half_extent_km=static_cast<double>(c.u(2))/128.0;
+  if (present(m,dwell_mask::d27_dwell_area_dwell_angle_half_extent)) d.dwell_area_angle_half_extent_deg=ba16(c.u(2));
+  if (present(m,dwell_mask::d28_sensor_orientation_heading)) d.sensor_orientation_heading_deg=ba16(c.u(2));
+  if (present(m,dwell_mask::d29_sensor_orientation_pitch)) d.sensor_orientation_pitch_deg=sa16(c.s(2));
+  if (present(m,dwell_mask::d30_sensor_orientation_roll)) d.sensor_orientation_roll_deg=sa16(c.s(2));
+  if (present(m,dwell_mask::d31_minimum_detectable_velocity)) d.minimum_detectable_velocity_mps=static_cast<double>(c.u(1))/10.0;
 
   const auto count=d.target_report_count.value_or(0);
   d.target_reports.reserve(count);
   for (std::uint16_t index=0; index<count; ++index) {
     const auto start=c.position(); TargetReport t;
-    if (present(m,33)) t.mti_report_index=static_cast<std::uint16_t>(c.u(2));
-    if (present(m,32)) t.latitude_deg=sa32(c.s(4));
-    if (present(m,31)) t.longitude_deg=ba32(c.u(4));
-    if (present(m,30)) t.delta_latitude=static_cast<std::int16_t>(c.s(2));
-    if (present(m,29)) t.delta_longitude=static_cast<std::int16_t>(c.s(2));
-    if (present(m,28)) t.geodetic_height_m=edition_b ? static_cast<double>(c.s(4))/100.0 : static_cast<double>(c.s(2));
-    if (present(m,27)) t.line_of_sight_velocity_mps=static_cast<double>(c.s(2))/100.0;
-    if (present(m,26)) t.wrap_velocity_mps=static_cast<double>(c.u(2))/100.0;
-    if (present(m,25)) t.snr_db=edition_b ? static_cast<double>(c.s(2))/100.0 : static_cast<double>(c.s(1));
-    if (present(m,24)) t.classification=static_cast<std::uint8_t>(c.u(1));
-    if (present(m,23)) t.classification_probability_pct=static_cast<std::uint8_t>(c.u(1));
-    if (present(m,22)) t.slant_range_uncertainty_m=static_cast<double>(c.u(2))/100.0;
-    if (present(m,21)) t.cross_range_uncertainty_m=static_cast<double>(c.u(2))/10.0;
-    if (present(m,20)) t.height_uncertainty_m=static_cast<std::uint8_t>(c.u(1));
-    if (present(m,19)) t.radial_velocity_uncertainty_mps=static_cast<double>(c.u(2))/100.0;
-    if (present(m,18)) t.truth_tag_application=static_cast<std::uint8_t>(c.u(1));
-    if (present(m,17)) t.truth_tag_entity=static_cast<std::uint32_t>(c.u(4));
-    if (present(m,16)) t.radar_cross_section_dbsm=edition_b ? static_cast<double>(c.s(2))/100.0 : static_cast<double>(c.s(1))/2.0;
+    if (present(m,dwell_mask::d32_1_mti_report_index)) t.mti_report_index=static_cast<std::uint16_t>(c.u(2));
+    if (present(m,dwell_mask::d32_2_target_location_hi_res_latitude)) t.latitude_deg=sa32(c.s(4));
+    if (present(m,dwell_mask::d32_3_target_location_hi_res_longitude)) t.longitude_deg=ba32(c.u(4));
+    if (present(m,dwell_mask::d32_4_target_location_delta_latitude)) t.delta_latitude=static_cast<std::int16_t>(c.s(2));
+    if (present(m,dwell_mask::d32_5_target_location_delta_longitude)) t.delta_longitude=static_cast<std::int16_t>(c.s(2));
+    if (present(m,dwell_mask::d32_6_target_location_geodetic_height)) t.geodetic_height_m=edition_b ? static_cast<double>(c.s(4))/100.0 : static_cast<double>(c.s(2));
+    if (present(m,dwell_mask::d32_7_target_velocity_line_of_sight_component)) t.line_of_sight_velocity_mps=static_cast<double>(c.s(2))/100.0;
+    if (present(m,dwell_mask::d32_8_target_wrap_velocity)) t.wrap_velocity_mps=static_cast<double>(c.u(2))/100.0;
+    if (present(m,dwell_mask::d32_9_target_snr)) t.snr_db=edition_b ? static_cast<double>(c.s(2))/100.0 : static_cast<double>(c.s(1));
+    if (present(m,dwell_mask::d32_10_target_classification)) t.classification=static_cast<std::uint8_t>(c.u(1));
+    if (present(m,dwell_mask::d32_11_target_classification_probability)) t.classification_probability_pct=static_cast<std::uint8_t>(c.u(1));
+    if (present(m,dwell_mask::d32_12_target_measurement_uncertainty_slant_range)) t.slant_range_uncertainty_m=static_cast<double>(c.u(2))/100.0;
+    if (present(m,dwell_mask::d32_13_target_measurement_uncertainty_cross_range)) t.cross_range_uncertainty_m=static_cast<double>(c.u(2))/10.0;
+    if (present(m,dwell_mask::d32_14_target_measurement_uncertainty_height)) t.height_uncertainty_m=static_cast<std::uint8_t>(c.u(1));
+    if (present(m,dwell_mask::d32_15_target_measurement_uncertainty_radial_velocity)) t.radial_velocity_uncertainty_mps=static_cast<double>(c.u(2))/100.0;
+    if (present(m,dwell_mask::d32_16_truth_tag_application)) t.truth_tag_application=static_cast<std::uint8_t>(c.u(1));
+    if (present(m,dwell_mask::d32_17_truth_tag_entity)) t.truth_tag_entity=static_cast<std::uint32_t>(c.u(4));
+    if (present(m,dwell_mask::d32_18_target_radar_cross_section)) t.radar_cross_section_dbsm=edition_b ? static_cast<double>(c.s(2))/100.0 : static_cast<double>(c.s(1))/2.0;
     if (!t.latitude_deg && t.delta_latitude && d.latitude_scale_deg && d.dwell_area_center_latitude_deg)
       t.latitude_deg=*d.dwell_area_center_latitude_deg + static_cast<double>(*t.delta_latitude)*(*d.latitude_scale_deg);
     if (!t.longitude_deg && t.delta_longitude && d.longitude_scale_deg && d.dwell_area_center_longitude_deg) {

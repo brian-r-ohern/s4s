@@ -15,6 +15,7 @@
 
 ## Current feature policies
 
+- `EXISTENCE_MASK_APIS_1.0.1.md` — named C++ APIs for D1, J1, H1, and MM1
 - `FILTER_EDITOR_0.15.md` — shared filtering/editing behavior
 - `EDITION_B_UPCONVERSION_0.15.md` — legacy-to-Edition-B policy
 - `DOWNCONVERSION_0.16.md` — conservative C++ Edition-B-to-V40 policy
