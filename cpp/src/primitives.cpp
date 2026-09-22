@@ -3,24 +3,32 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 
 namespace stanag4607 {
 namespace {
 
+constexpr std::size_t bits_per_octet =
+    std::numeric_limits<std::uint8_t>::digits;
+constexpr std::size_t maximum_integer_octets =
+    sizeof(std::uint64_t);
+constexpr std::size_t maximum_integer_bits =
+    std::numeric_limits<std::uint64_t>::digits;
+
 void check_width(std::size_t width) {
-  if (width == 0 || width > 8) {
+  if (width == 0 || width > maximum_integer_octets) {
     throw std::invalid_argument("width must be 1..8");
   }
 }
 
-} // namespace
+}  // namespace
 
 std::uint64_t decode_uint(std::span<const std::uint8_t> data) {
   check_width(data.size());
   std::uint64_t value = 0;
   for (auto byte : data) {
-    value = (value << 8) | byte;
+    value = (value << bits_per_octet) | byte;
   }
   return value;
 }
@@ -28,30 +36,35 @@ std::uint64_t decode_uint(std::span<const std::uint8_t> data) {
 std::int64_t decode_int(std::span<const std::uint8_t> data) {
   check_width(data.size());
   auto value = decode_uint(data);
-  const unsigned bits = data.size() * 8;
-  if (bits < 64 && (value & (std::uint64_t{1} << (bits - 1))) != 0U) {
+  const auto bits = data.size() * bits_per_octet;
+  if (bits < maximum_integer_bits &&
+      (value & (std::uint64_t{1} << (bits - 1))) != 0U) {
     value |= (~std::uint64_t{0}) << bits;
   }
   return static_cast<std::int64_t>(value);
 }
 
-std::vector<std::uint8_t> encode_uint(std::uint64_t value, std::size_t width) {
+std::vector<std::uint8_t> encode_uint(std::uint64_t value,
+                                      std::size_t width) {
   check_width(width);
-  if (width < 8 && value >= (std::uint64_t{1} << (width * 8))) {
+  if (width < maximum_integer_octets &&
+      value >=
+          (std::uint64_t{1} << (width * bits_per_octet))) {
     throw std::overflow_error("unsigned value out of range");
   }
 
   std::vector<std::uint8_t> output(width);
   for (std::size_t index = 0; index < width; ++index) {
-    output[width - 1 - index] = static_cast<std::uint8_t>(value >> (8 * index));
+    output[width - 1 - index] =
+        static_cast<std::uint8_t>(value >> (bits_per_octet * index));
   }
   return output;
 }
 
 std::vector<std::uint8_t> encode_int(std::int64_t value, std::size_t width) {
   check_width(width);
-  if (width < 8) {
-    const auto bits = width * 8;
+  if (width < maximum_integer_octets) {
+    const auto bits = width * bits_per_octet;
     const auto minimum = -(std::int64_t{1} << (bits - 1));
     const auto maximum = (std::int64_t{1} << (bits - 1)) - 1;
     if (value < minimum || value > maximum) {
@@ -63,7 +76,8 @@ std::vector<std::uint8_t> encode_int(std::int64_t value, std::size_t width) {
   const auto unsigned_value = static_cast<std::uint64_t>(value);
   for (std::size_t index = 0; index < width; ++index) {
     output[width - 1 - index] =
-        static_cast<std::uint8_t>(unsigned_value >> (8 * index));
+        static_cast<std::uint8_t>(
+            unsigned_value >> (bits_per_octet * index));
   }
   return output;
 }
@@ -126,14 +140,14 @@ std::vector<std::uint8_t> encode_bcs_a(const std::string& value, std::size_t wid
 }
 
 bool get_bit(std::uint64_t mask, unsigned bit) {
-  if (bit >= 64) {
+  if (bit >= maximum_integer_bits) {
     throw std::out_of_range("bit");
   }
   return (mask & (std::uint64_t{1} << bit)) != 0;
 }
 
 std::uint64_t set_bit(std::uint64_t mask, unsigned bit, bool present) {
-  if (bit >= 64) {
+  if (bit >= maximum_integer_bits) {
     throw std::out_of_range("bit");
   }
   const auto flag = std::uint64_t{1} << bit;
@@ -194,4 +208,4 @@ std::int64_t encode_scaled_integer(double value, double scale) {
   return static_cast<std::int64_t>(std::llround(value / scale));
 }
 
-} // namespace stanag4607
+}  // namespace stanag4607
