@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "stanag4607/model.hpp"
 #include "stanag4607/dwell.hpp"
+#include "stanag4607/existence_masks.hpp"
 #include "stanag4607/writer.hpp"
 #include <fstream>
 #include <iterator>
@@ -23,13 +24,13 @@ int main(){
  bool bad_bcs=false;ft.text=std::string("bad\x01",4);try{(void)stanag4607::encode_free_text_segment(ft,false);}catch(const std::invalid_argument&){bad_bcs=true;}if(!bad_bcs)throw std::runtime_error("non-BCS Free Text character was accepted");
 
  // v0.15.3 diagnostics: a U16 Target Wrap Velocity must name the field.
- stanag4607::DwellSegment rd; rd.existence_mask=(std::uint64_t{1}<<60)|(std::uint64_t{1}<<26); rd.target_report_count=1;
+ stanag4607::DwellSegment rd; rd.existence_mask=stanag4607::dwell_mask::d5_target_report_count|stanag4607::dwell_mask::d32_8_target_wrap_velocity; rd.target_report_count=1;
  stanag4607::TargetReport rt; rt.wrap_velocity_mps=700.0; rd.target_reports.push_back(rt);
  bool range_named=false;try{(void)stanag4607::encode_dwell_segment(rd,"50",false);}catch(const std::overflow_error&e){std::string m=e.what();range_named=m.find("target[0].wrap_velocity_mps")!=std::string::npos&&m.find("U16")!=std::string::npos;}
  if(!range_named)throw std::runtime_error("range error did not identify target wrap velocity");
 
  // v0.15.3 regression: D14 Sensor Position Uncertainty - Altitude uses 0.1 m units.
- stanag4607::DwellSegment ad; ad.existence_mask=(std::uint64_t{1}<<51); ad.sensor_position_uncertainty_altitude_m=1050.0;
+ stanag4607::DwellSegment ad; ad.existence_mask=stanag4607::dwell_mask::d14_sensor_position_uncertainty_altitude; ad.sensor_position_uncertainty_altitude_m=1050.0;
  auto aw=stanag4607::encode_dwell_segment(ad,"40",false); auto ad2=stanag4607::decode_dwell_segment(aw,true,"40","legacy");
  if(!ad2.sensor_position_uncertainty_altitude_m || *ad2.sensor_position_uncertainty_altitude_m!=1050.0)throw std::runtime_error("D14 altitude uncertainty scale mismatch");
  return 0;

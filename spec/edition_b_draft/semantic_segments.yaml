@@ -7,6 +7,39 @@ segments:
     type: 5
     existence_mask: {field: J1, bytes: 4, bits: 32}
     fields: J2-J29
+    mask_mapping:
+      J2-J16: {numeric_bits: 31-17, classification: mandatory}
+      J17-J29: {numeric_bits: 16-4, classification: optional_or_conditional}
+      unused: {numeric_bits: 3-0, required_value: 0}
+    field_mappings:
+      - {id: J2, name: job_id, bit: 31, classification: mandatory}
+      - {id: J3, name: sensor_type, bit: 30, classification: mandatory}
+      - {id: J4, name: sensor_model, bit: 29, classification: mandatory}
+      - {id: J5, name: target_filtering_flag, bit: 28, classification: mandatory}
+      - {id: J6, name: priority, bit: 27, classification: mandatory}
+      - {id: J7, name: bounding_area_latitude_1, bit: 26, classification: mandatory}
+      - {id: J8, name: bounding_area_longitude_1, bit: 25, classification: mandatory}
+      - {id: J9, name: bounding_area_latitude_2, bit: 24, classification: mandatory}
+      - {id: J10, name: bounding_area_longitude_2, bit: 23, classification: mandatory}
+      - {id: J11, name: bounding_area_latitude_3, bit: 22, classification: mandatory}
+      - {id: J12, name: bounding_area_longitude_3, bit: 21, classification: mandatory}
+      - {id: J13, name: bounding_area_latitude_4, bit: 20, classification: mandatory}
+      - {id: J14, name: bounding_area_longitude_4, bit: 19, classification: mandatory}
+      - {id: J15, name: radar_mode, bit: 18, classification: mandatory}
+      - {id: J16, name: nominal_revisit_interval, bit: 17, classification: mandatory}
+      - {id: J17, name: position_uncertainty_along_track, bit: 16, classification: optional}
+      - {id: J18, name: position_uncertainty_cross_track, bit: 15, classification: conditional}
+      - {id: J19, name: position_uncertainty_altitude, bit: 14, classification: conditional}
+      - {id: J20, name: track_heading_uncertainty, bit: 13, classification: conditional}
+      - {id: J21, name: sensor_speed_uncertainty, bit: 12, classification: conditional}
+      - {id: J22, name: slant_range_standard_deviation, bit: 11, classification: optional}
+      - {id: J23, name: cross_range_standard_deviation, bit: 10, classification: conditional}
+      - {id: J24, name: target_velocity_los_standard_deviation, bit: 9, classification: conditional}
+      - {id: J25, name: minimum_detectable_velocity, bit: 8, classification: optional}
+      - {id: J26, name: detection_probability, bit: 7, classification: optional}
+      - {id: J27, name: false_alarm_density, bit: 6, classification: optional}
+      - {id: J28, name: terrain_elevation_model, bit: 5, classification: optional}
+      - {id: J29, name: geoid_model, bit: 4, classification: optional}
     notes:
       - Mandatory J2-J16 bits are required to be one; J17-J29 are optional/conditional according to the draft.
   hrr:
@@ -17,14 +50,84 @@ segments:
       fields: [H34.1, H34.2, H34.3, H34.4]
       magnitude_width_field: H25
       phase_width_field: H26
+      mask_mapping: {H34.1: 9, H34.2: 8, H34.3: 7, H34.4: 6}
+    field_mappings:
+      - {id: H2, name: revisit_index, bit: 39}
+      - {id: H3, name: dwell_index, bit: 38}
+      - {id: H4, name: last_dwell_of_revisit, bit: 37}
+      - {id: H5, name: mti_report_index, bit: 36}
+      - {id: H6, name: number_target_scatterers, bit: 35}
+      - {id: H7, name: number_range_samples, bit: 34}
+      - {id: H8, name: number_doppler_samples, bit: 33}
+      - {id: H9, name: mean_clutter_power, bit: 32}
+      - {id: H10, name: detection_threshold, bit: 31}
+      - {id: H11, name: range_resolution, bit: 30}
+      - {id: H12, name: range_bin_spacing, bit: 29}
+      - {id: H13, name: doppler_resolution, bit: 28}
+      - {id: H14, name: doppler_bin_spacing, bit: 27}
+      - {id: H15, name: center_frequency, bit: 26}
+      - {id: H16, name: compression_type, bit: 25}
+      - {id: H17, name: range_weighting_type, bit: 24}
+      - {id: H18, name: doppler_weighting_type, bit: 23}
+      - {id: H19, name: maximum_pixel_power, bit: 22}
+      - {id: H20, name: maximum_rcs, bit: 21}
+      - {id: H21, name: range_of_origin, bit: 20}
+      - {id: H22, name: doppler_of_origin, bit: 19}
+      - {id: H23, name: hrr_type, bit: 18}
+      - {id: H24, name: processing_mask, bit: 17}
+      - {id: H25, name: magnitude_bytes, bit: 16}
+      - {id: H26, name: phase_bytes, bit: 15}
+      - {id: H27, name: range_extent_pixels, bit: 14}
+      - {id: H28, name: range_to_nearest_edge, bit: 13}
+      - {id: H29, name: zero_velocity_bin_index, bit: 12}
+      - {id: H30, name: target_radial_electrical_length, bit: 11}
+      - {id: H31, name: electrical_length_uncertainty, bit: 10}
+      - {id: H34.1, name: magnitude, bit: 9, scope: scatterer_record}
+      - {id: H34.2, name: phase, bit: 8, scope: scatterer_record}
+      - {id: H34.3, name: range_index, bit: 7, scope: scatterer_record}
+      - {id: H34.4, name: doppler_index, bit: 6, scope: scatterer_record}
+      - {id: H32, name: packet_index, bit: 5, editions: [edition_b]}
+      - {id: H33, name: total_packets, bit: 4, editions: [edition_b]}
     notes:
       - H32 and H33 are packet index and total packet count in the draft.
+      - H2-H31 map in field order from numeric bit 39 through numeric bit 10.
+      - H32 and H33 use numeric bits 5 and 4; numeric bits 3-0 are unused and zero.
+      - The existence-mask figure contains two field-reference typographical errors. Numeric bits 9-6 control H34.1-H34.4, not H32.1-H32.4; numeric bits 5-4 control H32-H33, not H36-H37.
   maritime_mode:
     type: 4
     existence_mask: {field: MM1, bytes: 4, bits: 32}
     fields: MM2-MM22
     clutter_detection_record:
       fields: [MM22.1, MM22.2, MM22.3, MM22.4]
+      mask_mapping: {MM22.1: 11, MM22.2: 10, MM22.3: 9, MM22.4: 8}
+    field_mappings:
+      - {id: MM2, name: revisit_index, bit: 31}
+      - {id: MM3, name: dwell_index, bit: 30}
+      - {id: MM4, name: mti_report_index, bit: 29}
+      - {id: MM5, name: dwell_time, bit: 28}
+      - {id: MM6, name: target_length, bit: 27}
+      - {id: MM7, name: target_width, bit: 26}
+      - {id: MM8, name: ship_type, bit: 25}
+      - {id: MM9, name: ship_type_probability, bit: 24}
+      - {id: MM10, name: location_type, bit: 23}
+      - {id: MM11, name: shoreline_database, bit: 22}
+      - {id: MM12, name: crv_screening_enabled, bit: 21}
+      - {id: MM13, name: crv_range_batches, bit: 20}
+      - {id: MM14, name: average_crv, bit: 19}
+      - {id: MM15, name: sea_state, bit: 18}
+      - {id: MM16, name: wind_direction, bit: 17}
+      - {id: MM17, name: wind_speed_code, bit: 16}
+      - {id: MM18, name: wave_direction, bit: 15}
+      - {id: MM19, name: wave_height, bit: 14}
+      - {id: MM20, name: wave_velocity, bit: 13}
+      - {id: MM21, name: extension_flag, bit: 12}
+      - {id: MM22.1, name: report_index, bit: 11, scope: clutter_detection_record}
+      - {id: MM22.2, name: range_batch_size, bit: 10, scope: clutter_detection_record}
+      - {id: MM22.3, name: notch_half_width, bit: 9, scope: clutter_detection_record}
+      - {id: MM22.4, name: radial_velocity, bit: 8, scope: clutter_detection_record}
+    notes:
+      - MM2-MM21 map in field order from numeric bit 31 through numeric bit 12.
+      - Numeric bits 7-0 are unused and zero.
   packet_security:
     type: 103
     fields:

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "stanag4607/dwell.hpp"
+#include "stanag4607/existence_masks.hpp"
 #include "stanag4607/model.hpp"
 #include "stanag4607/segments.hpp"
 #include "stanag4607/validation.hpp"
@@ -321,13 +322,13 @@ class RawCursor {
   std::span<const std::uint8_t> bytes_; std::size_t position_{};
 };
 
-bool raw_present(std::uint64_t mask, unsigned bit) { return ((mask >> bit) & 1U) != 0U; }
+bool raw_present(std::uint64_t mask, std::uint64_t field) { return (mask & field) != 0U; }
 
 template <typename T>
-void raw_optional_take(std::ostream& out, RawCursor& c, std::uint64_t mask, unsigned bit,
+void raw_optional_take(std::ostream& out, RawCursor& c, std::uint64_t mask, std::uint64_t field,
                        std::size_t width, const std::string& id, const std::string& title,
                        const std::string& units, const std::optional<T>& value) {
-  if (!raw_present(mask, bit)) return;
+  if (!raw_present(mask, field)) return;
   const auto wire = c.take(width);
   if (value) raw_field(out,id,title,units,*value,wire);
 }
@@ -336,24 +337,24 @@ void raw_target(std::ostream& out, const stanag4607::TargetReport& t, std::size_
                 std::uint64_t mask, bool edition_b) {
   out << "    Target Report " << index << "\n";
   RawCursor c(t.raw);
-  raw_optional_take(out,c,mask,33,2,"D32.1","MTI Report Index","-",t.mti_report_index);
-  raw_optional_take(out,c,mask,32,4,"D32.2","Target Latitude","deg",t.latitude_deg);
-  raw_optional_take(out,c,mask,31,4,"D32.3","Target Longitude","deg",t.longitude_deg);
-  raw_optional_take(out,c,mask,30,2,"D32.4","Target Delta Latitude","scaled",t.delta_latitude);
-  raw_optional_take(out,c,mask,29,2,"D32.5","Target Delta Longitude","scaled",t.delta_longitude);
-  raw_optional_take(out,c,mask,28,edition_b?4:2,"D32.6","Target Geodetic Height","m",t.geodetic_height_m);
-  raw_optional_take(out,c,mask,27,2,"D32.7","Target Radial Velocity","m/s",t.line_of_sight_velocity_mps);
-  raw_optional_take(out,c,mask,26,2,"D32.8","Target Wrap Velocity","m/s",t.wrap_velocity_mps);
-  raw_optional_take(out,c,mask,25,edition_b?2:1,"D32.9","Target SNR","dB",t.snr_db);
-  raw_optional_take(out,c,mask,24,1,"D32.10","Target Classification","enum",t.classification);
-  raw_optional_take(out,c,mask,23,1,"D32.11","Classification Probability","%",t.classification_probability_pct);
-  raw_optional_take(out,c,mask,22,2,"D32.12","Slant Range Uncertainty","m",t.slant_range_uncertainty_m);
-  raw_optional_take(out,c,mask,21,2,"D32.13","Cross Range Uncertainty","m",t.cross_range_uncertainty_m);
-  raw_optional_take(out,c,mask,20,1,"D32.14","Height Uncertainty","m",t.height_uncertainty_m);
-  raw_optional_take(out,c,mask,19,2,"D32.15","Radial Velocity Uncertainty","m/s",t.radial_velocity_uncertainty_mps);
-  raw_optional_take(out,c,mask,18,1,"D32.16","Truth Tag Application","enum",t.truth_tag_application);
-  raw_optional_take(out,c,mask,17,4,"D32.17","Truth Tag Entity","-",t.truth_tag_entity);
-  raw_optional_take(out,c,mask,16,edition_b?2:1,"D32.18","Radar Cross Section","dBsm",t.radar_cross_section_dbsm);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_1_mti_report_index,2,"D32.1","MTI Report Index","-",t.mti_report_index);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_2_target_location_hi_res_latitude,4,"D32.2","Target Latitude","deg",t.latitude_deg);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_3_target_location_hi_res_longitude,4,"D32.3","Target Longitude","deg",t.longitude_deg);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_4_target_location_delta_latitude,2,"D32.4","Target Delta Latitude","scaled",t.delta_latitude);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_5_target_location_delta_longitude,2,"D32.5","Target Delta Longitude","scaled",t.delta_longitude);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_6_target_location_geodetic_height,edition_b?4:2,"D32.6","Target Geodetic Height","m",t.geodetic_height_m);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_7_target_velocity_line_of_sight_component,2,"D32.7","Target Radial Velocity","m/s",t.line_of_sight_velocity_mps);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_8_target_wrap_velocity,2,"D32.8","Target Wrap Velocity","m/s",t.wrap_velocity_mps);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_9_target_snr,edition_b?2:1,"D32.9","Target SNR","dB",t.snr_db);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_10_target_classification,1,"D32.10","Target Classification","enum",t.classification);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_11_target_classification_probability,1,"D32.11","Classification Probability","%",t.classification_probability_pct);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_12_target_measurement_uncertainty_slant_range,2,"D32.12","Slant Range Uncertainty","m",t.slant_range_uncertainty_m);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_13_target_measurement_uncertainty_cross_range,2,"D32.13","Cross Range Uncertainty","m",t.cross_range_uncertainty_m);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_14_target_measurement_uncertainty_height,1,"D32.14","Height Uncertainty","m",t.height_uncertainty_m);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_15_target_measurement_uncertainty_radial_velocity,2,"D32.15","Radial Velocity Uncertainty","m/s",t.radial_velocity_uncertainty_mps);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_16_truth_tag_application,1,"D32.16","Truth Tag Application","enum",t.truth_tag_application);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_17_truth_tag_entity,4,"D32.17","Truth Tag Entity","-",t.truth_tag_entity);
+  raw_optional_take(out,c,mask,stanag4607::dwell_mask::d32_18_target_radar_cross_section,edition_b?2:1,"D32.18","Radar Cross Section","dBsm",t.radar_cross_section_dbsm);
 }
 
 void raw_dwell(std::ostream& out, const stanag4607::DwellSegment& d, bool edition_b) {
@@ -361,36 +362,36 @@ void raw_dwell(std::ostream& out, const stanag4607::DwellSegment& d, bool editio
   const auto d1wire = c.take(8);
   raw_hex_field(out,"D1","Dwell Existence Mask",d.existence_mask,16,d1wire);
   const auto m=d.existence_mask;
-  raw_optional_take(out,c,m,63,2,"D2","Revisit Index","-",d.revisit_index);
-  raw_optional_take(out,c,m,62,2,"D3","Dwell Index","-",d.dwell_index);
-  raw_optional_take(out,c,m,61,1,"D4","Last Dwell of Revisit","-",d.last_dwell_of_revisit);
-  raw_optional_take(out,c,m,60,2,"D5","Target Report Count","reports",d.target_report_count);
-  raw_optional_take(out,c,m,59,4,"D6","Dwell Time","ms",d.dwell_time_ms);
-  raw_optional_take(out,c,m,58,4,"D7","Sensor Latitude","deg",d.sensor_latitude_deg);
-  raw_optional_take(out,c,m,57,4,"D8","Sensor Longitude","deg",d.sensor_longitude_deg);
-  raw_optional_take(out,c,m,56,4,"D9","Sensor Altitude","m",d.sensor_altitude_m);
-  raw_optional_take(out,c,m,55,4,"D10","Latitude Scale","deg",d.latitude_scale_deg);
-  raw_optional_take(out,c,m,54,4,"D11","Longitude Scale","deg",d.longitude_scale_deg);
-  raw_optional_take(out,c,m,53,4,"D12","Sensor Position Uncertainty Along Track","m",d.sensor_position_uncertainty_along_track_m);
-  raw_optional_take(out,c,m,52,4,"D13","Sensor Position Uncertainty Cross Track","m",d.sensor_position_uncertainty_cross_track_m);
-  raw_optional_take(out,c,m,51,2,"D14","Sensor Position Uncertainty Altitude","m",d.sensor_position_uncertainty_altitude_m);
-  raw_optional_take(out,c,m,50,2,"D15","Sensor Track","deg",d.sensor_track_deg);
-  raw_optional_take(out,c,m,49,4,"D16","Sensor Speed","m/s",d.sensor_speed_mps);
-  raw_optional_take(out,c,m,48,1,"D17","Sensor Vertical Velocity","m/s",d.sensor_vertical_velocity_mps);
-  raw_optional_take(out,c,m,47,1,"D18","Sensor Track Uncertainty","deg",d.sensor_track_uncertainty_deg);
-  raw_optional_take(out,c,m,46,2,"D19","Sensor Speed Uncertainty","m/s",d.sensor_speed_uncertainty_mps);
-  raw_optional_take(out,c,m,45,2,"D20","Sensor Vertical Velocity Uncertainty","m/s",d.sensor_vertical_velocity_uncertainty_mps);
-  raw_optional_take(out,c,m,44,2,"D21","Platform Heading","deg",d.platform_heading_deg);
-  raw_optional_take(out,c,m,43,2,"D22","Platform Pitch","deg",d.platform_pitch_deg);
-  raw_optional_take(out,c,m,42,2,"D23","Platform Roll","deg",d.platform_roll_deg);
-  raw_optional_take(out,c,m,41,4,"D24","Dwell Area Center Latitude","deg",d.dwell_area_center_latitude_deg);
-  raw_optional_take(out,c,m,40,4,"D25","Dwell Area Center Longitude","deg",d.dwell_area_center_longitude_deg);
-  raw_optional_take(out,c,m,39,2,"D26","Dwell Area Range Half Extent","km",d.dwell_area_range_half_extent_km);
-  raw_optional_take(out,c,m,38,2,"D27","Dwell Area Angle Half Extent","deg",d.dwell_area_angle_half_extent_deg);
-  raw_optional_take(out,c,m,37,2,"D28","Sensor Orientation Heading","deg",d.sensor_orientation_heading_deg);
-  raw_optional_take(out,c,m,36,2,"D29","Sensor Orientation Pitch","deg",d.sensor_orientation_pitch_deg);
-  raw_optional_take(out,c,m,35,2,"D30","Sensor Orientation Roll","deg",d.sensor_orientation_roll_deg);
-  raw_optional_take(out,c,m,34,1,"D31","Minimum Detectable Velocity","m/s",d.minimum_detectable_velocity_mps);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d2_revisit_index,2,"D2","Revisit Index","-",d.revisit_index);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d3_dwell_index,2,"D3","Dwell Index","-",d.dwell_index);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d4_last_dwell_of_revisit,1,"D4","Last Dwell of Revisit","-",d.last_dwell_of_revisit);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d5_target_report_count,2,"D5","Target Report Count","reports",d.target_report_count);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d6_dwell_time,4,"D6","Dwell Time","ms",d.dwell_time_ms);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d7_sensor_position_latitude,4,"D7","Sensor Latitude","deg",d.sensor_latitude_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d8_sensor_position_longitude,4,"D8","Sensor Longitude","deg",d.sensor_longitude_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d9_sensor_position_altitude,4,"D9","Sensor Altitude","m",d.sensor_altitude_m);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d10_latitude_scale_factor,4,"D10","Latitude Scale","deg",d.latitude_scale_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d11_longitude_scale_factor,4,"D11","Longitude Scale","deg",d.longitude_scale_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d12_sensor_position_uncertainty_along_track,4,"D12","Sensor Position Uncertainty Along Track","m",d.sensor_position_uncertainty_along_track_m);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d13_sensor_position_uncertainty_cross_track,4,"D13","Sensor Position Uncertainty Cross Track","m",d.sensor_position_uncertainty_cross_track_m);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d14_sensor_position_uncertainty_altitude,2,"D14","Sensor Position Uncertainty Altitude","m",d.sensor_position_uncertainty_altitude_m);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d15_sensor_track,2,"D15","Sensor Track","deg",d.sensor_track_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d16_sensor_speed,4,"D16","Sensor Speed","m/s",d.sensor_speed_mps);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d17_sensor_vertical_velocity,1,"D17","Sensor Vertical Velocity","m/s",d.sensor_vertical_velocity_mps);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d18_sensor_track_uncertainty,1,"D18","Sensor Track Uncertainty","deg",d.sensor_track_uncertainty_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d19_sensor_speed_uncertainty,2,"D19","Sensor Speed Uncertainty","m/s",d.sensor_speed_uncertainty_mps);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d20_sensor_vertical_velocity_uncertainty,2,"D20","Sensor Vertical Velocity Uncertainty","m/s",d.sensor_vertical_velocity_uncertainty_mps);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d21_platform_orientation_heading,2,"D21","Platform Heading","deg",d.platform_heading_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d22_platform_orientation_pitch,2,"D22","Platform Pitch","deg",d.platform_pitch_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d23_platform_orientation_roll,2,"D23","Platform Roll","deg",d.platform_roll_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d24_dwell_area_center_latitude,4,"D24","Dwell Area Center Latitude","deg",d.dwell_area_center_latitude_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d25_dwell_area_center_longitude,4,"D25","Dwell Area Center Longitude","deg",d.dwell_area_center_longitude_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d26_dwell_area_range_half_extent,2,"D26","Dwell Area Range Half Extent","km",d.dwell_area_range_half_extent_km);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d27_dwell_area_dwell_angle_half_extent,2,"D27","Dwell Area Angle Half Extent","deg",d.dwell_area_angle_half_extent_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d28_sensor_orientation_heading,2,"D28","Sensor Orientation Heading","deg",d.sensor_orientation_heading_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d29_sensor_orientation_pitch,2,"D29","Sensor Orientation Pitch","deg",d.sensor_orientation_pitch_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d30_sensor_orientation_roll,2,"D30","Sensor Orientation Roll","deg",d.sensor_orientation_roll_deg);
+  raw_optional_take(out,c,m,stanag4607::dwell_mask::d31_minimum_detectable_velocity,1,"D31","Minimum Detectable Velocity","m/s",d.minimum_detectable_velocity_mps);
   for (std::size_t i=0;i<d.target_reports.size();++i) raw_target(out,d.target_reports[i],i+1,m,edition_b);
 }
 
@@ -436,13 +437,19 @@ void raw_segment_fields(std::ostream& out, const stanag4607::Packet& packet,
       std::uint64_t jm=0;
       if(edb){jm=j.existence_mask.value_or(0);const auto w=c.take(4);raw_field(out,"J1","Existence Mask","-",jm,w);}
       auto emit=[&](bool present,std::size_t width,const std::string&id,const std::string&title,const std::string&units,const auto& value){if(!present)return;auto w=c.take(width);raw_field(out,id,title,units,value,w);};
-      const auto jp=[&](unsigned bit){return !edb||raw_present(jm,bit);};
-      emit(jp(31),4,"J2","Job ID","-",j.job_id); emit(jp(30),1,"J3","Sensor Type","enum",j.sensor_type);
-      if(jp(29)){auto w=c.take(6);if(j.sensor_model) raw_bcs_field(out,"J4","Sensor Model",*j.sensor_model,w);} emit(jp(28),1,"J5","Target Filtering Flag","flags",j.target_filtering_flag); emit(jp(27),1,"J6","Priority","-",j.priority);
+      const auto jp=[&](stanag4607::job_definition_mask::Mask field){return !edb||raw_present(jm,field);};
+      emit(jp(stanag4607::job_definition_mask::j2_job_id),4,"J2","Job ID","-",j.job_id); emit(jp(stanag4607::job_definition_mask::j3_sensor_type),1,"J3","Sensor Type","enum",j.sensor_type);
+      if(jp(stanag4607::job_definition_mask::j4_sensor_model)){auto w=c.take(6);if(j.sensor_model) raw_bcs_field(out,"J4","Sensor Model",*j.sensor_model,w);} emit(jp(stanag4607::job_definition_mask::j5_target_filtering_flag),1,"J5","Target Filtering Flag","flags",j.target_filtering_flag); emit(jp(stanag4607::job_definition_mask::j6_priority),1,"J6","Priority","-",j.priority);
       std::size_t bi=0;
-      for(std::size_t i=0;i<4;++i){const unsigned lb=26-static_cast<unsigned>(i*2), ob=25-static_cast<unsigned>(i*2);std::optional<double> lat,lon;if(!edb||raw_present(jm,lb)){auto w=c.take(4);if(bi<j.bounding_area.size())lat=j.bounding_area[bi].first;raw_field(out,"J"+std::to_string(7+i*2),"Bounding Area Latitude "+std::to_string(i+1),"deg",lat,w);}if(!edb||raw_present(jm,ob)){auto w=c.take(4);if(bi<j.bounding_area.size())lon=j.bounding_area[bi].second;raw_field(out,"J"+std::to_string(8+i*2),"Bounding Area Longitude "+std::to_string(i+1),"deg",lon,w);}if(lat&&lon)++bi;}
-      emit(jp(18),1,"J15","Radar Mode","enum",j.radar_mode); emit(jp(17),2,"J16","Nominal Revisit Interval","0.1 s",j.nominal_revisit_interval_ds);
-      emit(jp(16),2,"J17","Position Uncertainty Along Track","m",j.position_uncertainty_along_track_m); emit(jp(15),2,"J18","Position Uncertainty Cross Track","m",j.position_uncertainty_cross_track_m); emit(jp(14),2,"J19","Position Uncertainty Altitude","m",j.position_uncertainty_altitude_m); emit(jp(13),1,"J20","Track Heading Uncertainty","deg",j.track_heading_uncertainty_deg); emit(jp(12),2,"J21","Sensor Speed Uncertainty","m/s",j.sensor_speed_uncertainty_mps); emit(jp(11),2,"J22","Slant Range Standard Deviation","m",j.slant_range_stddev_m); emit(jp(10),2,"J23","Cross Range Standard Deviation","deg",j.cross_range_stddev_deg); emit(jp(9),2,"J24","Target Velocity LOS Standard Deviation","m/s",j.target_velocity_los_stddev_mps); emit(jp(8),1,"J25","Minimum Detectable Velocity","m/s",j.minimum_detectable_velocity_mps); emit(jp(7),1,"J26","Detection Probability","%",j.detection_probability_pct); emit(jp(6),1,"J27","False Alarm Density","dB",j.false_alarm_density_db); emit(jp(5),1,"J28","Terrain Elevation Model","enum",j.terrain_elevation_model); emit(jp(4),1,"J29","Geoid Model","enum",j.geoid_model);
+      constexpr std::array<std::pair<stanag4607::job_definition_mask::Mask,stanag4607::job_definition_mask::Mask>,4> bounds{{
+        {stanag4607::job_definition_mask::j7_bounding_area_latitude_1,stanag4607::job_definition_mask::j8_bounding_area_longitude_1},
+        {stanag4607::job_definition_mask::j9_bounding_area_latitude_2,stanag4607::job_definition_mask::j10_bounding_area_longitude_2},
+        {stanag4607::job_definition_mask::j11_bounding_area_latitude_3,stanag4607::job_definition_mask::j12_bounding_area_longitude_3},
+        {stanag4607::job_definition_mask::j13_bounding_area_latitude_4,stanag4607::job_definition_mask::j14_bounding_area_longitude_4}
+      }};
+      for(std::size_t i=0;i<bounds.size();++i){const auto [latitude_field,longitude_field]=bounds[i];std::optional<double> lat,lon;if(jp(latitude_field)){auto w=c.take(4);if(bi<j.bounding_area.size())lat=j.bounding_area[bi].first;raw_field(out,"J"+std::to_string(7+i*2),"Bounding Area Latitude "+std::to_string(i+1),"deg",lat,w);}if(jp(longitude_field)){auto w=c.take(4);if(bi<j.bounding_area.size())lon=j.bounding_area[bi].second;raw_field(out,"J"+std::to_string(8+i*2),"Bounding Area Longitude "+std::to_string(i+1),"deg",lon,w);}if(lat&&lon)++bi;}
+      emit(jp(stanag4607::job_definition_mask::j15_radar_mode),1,"J15","Radar Mode","enum",j.radar_mode); emit(jp(stanag4607::job_definition_mask::j16_nominal_revisit_interval),2,"J16","Nominal Revisit Interval","0.1 s",j.nominal_revisit_interval_ds);
+      emit(jp(stanag4607::job_definition_mask::j17_position_uncertainty_along_track),2,"J17","Position Uncertainty Along Track","m",j.position_uncertainty_along_track_m); emit(jp(stanag4607::job_definition_mask::j18_position_uncertainty_cross_track),2,"J18","Position Uncertainty Cross Track","m",j.position_uncertainty_cross_track_m); emit(jp(stanag4607::job_definition_mask::j19_position_uncertainty_altitude),2,"J19","Position Uncertainty Altitude","m",j.position_uncertainty_altitude_m); emit(jp(stanag4607::job_definition_mask::j20_track_heading_uncertainty),1,"J20","Track Heading Uncertainty","deg",j.track_heading_uncertainty_deg); emit(jp(stanag4607::job_definition_mask::j21_sensor_speed_uncertainty),2,"J21","Sensor Speed Uncertainty","m/s",j.sensor_speed_uncertainty_mps); emit(jp(stanag4607::job_definition_mask::j22_slant_range_standard_deviation),2,"J22","Slant Range Standard Deviation","m",j.slant_range_stddev_m); emit(jp(stanag4607::job_definition_mask::j23_cross_range_standard_deviation),2,"J23","Cross Range Standard Deviation","deg",j.cross_range_stddev_deg); emit(jp(stanag4607::job_definition_mask::j24_target_velocity_los_standard_deviation),2,"J24","Target Velocity LOS Standard Deviation","m/s",j.target_velocity_los_stddev_mps); emit(jp(stanag4607::job_definition_mask::j25_minimum_detectable_velocity),1,"J25","Minimum Detectable Velocity","m/s",j.minimum_detectable_velocity_mps); emit(jp(stanag4607::job_definition_mask::j26_detection_probability),1,"J26","Detection Probability","%",j.detection_probability_pct); emit(jp(stanag4607::job_definition_mask::j27_false_alarm_density),1,"J27","False Alarm Density","dB",j.false_alarm_density_db); emit(jp(stanag4607::job_definition_mask::j28_terrain_elevation_model),1,"J28","Terrain Elevation Model","enum",j.terrain_elevation_model); emit(jp(stanag4607::job_definition_mask::j29_geoid_model),1,"J29","Geoid Model","enum",j.geoid_model);
     } else if(name=="PROCESSING_HISTORY") {
       auto h=stanag4607::decode_processing_history_segment(segment.payload,true);
       raw_field(out,"C1","Processing Record Count","records",h.count); raw_field(out,"C2","Based-on Nationality","-",h.based_on_nationality); raw_field(out,"C3","Based-on Platform ID","-",h.based_on_platform_id); raw_field(out,"C4","Based-on Mission ID","-",h.based_on_mission_id); raw_field(out,"C5","Based-on Job ID","-",h.based_on_job_id);
@@ -450,7 +457,20 @@ void raw_segment_fields(std::ostream& out, const stanag4607::Packet& packet,
     } else if(name=="HRR") {
       auto h=stanag4607::decode_hrr_segment(segment.payload,true,edb);
       raw_hex_field(out,"H1","HRR Existence Mask",h.existence_mask,10); raw_field(out,"H2","Revisit Index","-",h.revisit_index); raw_field(out,"H3","Dwell Index","-",h.dwell_index); raw_field(out,"H4","Last Dwell of Revisit","-",h.last_dwell_of_revisit); raw_field(out,"H5","MTI Report Index","-",h.mti_report_index); raw_field(out,"H6","Number Target Scatterers","scatterers",h.number_target_scatterers); raw_field(out,"H7","Number Range Samples","samples",h.number_range_samples); raw_field(out,"H8","Number Doppler Samples","samples",h.number_doppler_samples); raw_field(out,"H9","Mean Clutter Power","dB",h.mean_clutter_power_db); raw_field(out,"H10","Detection Threshold","dB",h.detection_threshold_db); raw_field(out,"H11","Range Resolution","cm",h.range_resolution_cm); raw_field(out,"H12","Range Bin Spacing","cm",h.range_bin_spacing_cm); raw_field(out,"H13","Doppler Resolution","Hz",h.doppler_resolution_hz); raw_field(out,"H14","Doppler Bin Spacing","Hz",h.doppler_bin_spacing_hz); raw_field(out,"H15","Center Frequency","GHz",h.center_frequency_ghz); raw_field(out,"H16","Compression Type","enum",h.compression_type); raw_field(out,"H17","Range Weighting Type","enum",h.range_weighting_type); raw_field(out,"H18","Doppler Weighting Type","enum",h.doppler_weighting_type); raw_field(out,"H19","Maximum Pixel Power","dB",h.maximum_pixel_power_db); raw_field(out,"H20","Maximum RCS","dBsm",h.maximum_rcs_dbsm); raw_field(out,"H21","Range of Origin","m",h.range_of_origin_m); raw_field(out,"H22","Doppler of Origin","Hz",h.doppler_of_origin_hz); raw_field(out,"H23","HRR Type","enum",h.hrr_type); raw_field(out,"H24","Processing Mask","flags",h.processing_mask); raw_field(out,"H25","Magnitude Bytes","bytes",h.magnitude_bytes); raw_field(out,"H26","Phase Bytes","bytes",h.phase_bytes); raw_field(out,"H27","Range Extent Pixels","pixels",h.range_extent_pixels); raw_field(out,"H28","Range to Nearest Edge","cm",h.range_to_nearest_edge_cm); raw_field(out,"H29","Zero Velocity Bin Index","-",h.zero_velocity_bin_index); raw_field(out,"H30","Target Radial Electrical Length","m",h.target_radial_electrical_length_m); raw_field(out,"H31","Electrical Length Uncertainty","m",h.electrical_length_uncertainty_m); raw_field(out,"H32","Packet Index","-",h.packet_index); raw_field(out,"H33","Total Packets","packets",h.total_packets);
-      for(std::size_t i=0;i<h.scatterers.size();++i){const auto&s=h.scatterers[i];out<<"    HRR Scatterer "<<i+1<<"\n";raw_field(out,"H34.1","Magnitude Raw","-",s.magnitude_raw);raw_field(out,"H34.2","Magnitude","dB",s.magnitude_db);raw_field(out,"H34.3","Phase Raw","-",s.phase_raw);raw_field(out,"H34.4","Phase","deg",s.phase_deg);raw_field(out,"H34.5","Range Index","-",s.range_index);raw_field(out,"H34.6","Doppler Index","-",s.doppler_index);}
+      for(std::size_t i=0;i<h.scatterers.size();++i){
+        const auto&s=h.scatterers[i];
+        out<<"    HRR Scatterer "<<i+1<<"\n";
+        if(stanag4607::hrr_mask::contains(h.existence_mask,stanag4607::hrr_mask::h34_1_magnitude)){
+          raw_field(out,"H34.1","Magnitude Raw","-",s.magnitude_raw);
+          raw_field(out,"H34.1","Magnitude","dB",s.magnitude_db);
+        }
+        if(stanag4607::hrr_mask::contains(h.existence_mask,stanag4607::hrr_mask::h34_2_phase)){
+          raw_field(out,"H34.2","Phase Raw","-",s.phase_raw);
+          raw_field(out,"H34.2","Phase","deg",s.phase_deg);
+        }
+        if(stanag4607::hrr_mask::contains(h.existence_mask,stanag4607::hrr_mask::h34_3_range_index))raw_field(out,"H34.3","Range Index","-",s.range_index);
+        if(stanag4607::hrr_mask::contains(h.existence_mask,stanag4607::hrr_mask::h34_4_doppler_index))raw_field(out,"H34.4","Doppler Index","-",s.doppler_index);
+      }
     } else if(name=="MARITIME_MODE") {
       auto m=stanag4607::decode_maritime_mode_segment(segment.payload,true);
       raw_hex_field(out,"MM1","Maritime Mode Existence Mask",m.existence_mask,8); raw_field(out,"MM2","Revisit Index","-",m.revisit_index); raw_field(out,"MM3","Dwell Index","-",m.dwell_index); raw_field(out,"MM4","MTI Report Index","-",m.mti_report_index); raw_field(out,"MM5","Dwell Time","ms",m.dwell_time_ms); raw_field(out,"MM6","Target Length","m",m.target_length_m); raw_field(out,"MM7","Target Width","m",m.target_width_m); raw_field(out,"MM8","Ship Type","enum",m.ship_type); raw_field(out,"MM9","Ship Type Probability","%",m.ship_type_probability_pct); raw_field(out,"MM10","Location Type","enum",m.location_type); raw_field(out,"MM11","Shoreline Database","enum",m.shoreline_database); raw_field(out,"MM12","CRV Screening Enabled","-",m.crv_screening_enabled); raw_field(out,"MM13","CRV Range Batches","batches",m.crv_range_batches); raw_field(out,"MM14","Average CRV","m/s",m.average_crv_mps); raw_field(out,"MM15","Sea State","enum",m.sea_state); raw_field(out,"MM16","Wind Direction","deg",m.wind_direction_deg); raw_field(out,"MM17","Wind Speed Code","enum",m.wind_speed_code); raw_field(out,"MM18","Wave Direction","deg",m.wave_direction_deg); raw_field(out,"MM19","Wave Height","m",m.wave_height_m); raw_field(out,"MM20","Wave Velocity","m/s",m.wave_velocity_mps); raw_field(out,"MM21","Extension Flag","-",m.extension_flag);

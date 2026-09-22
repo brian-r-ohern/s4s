@@ -1,3 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 schema_version: 1
-clarifications: []
+clarifications:
+  - id: CLAR-HRR-MASK-FIELD-REFERENCES
+    status: resolved-source-typographical-error
+    scope: edition_b_draft
+    subject: HRR existence-mask field references for numeric bits 9-4
+    resolution:
+      - Numeric bits 9-6 control HRR Scatter Record fields H34.1-H34.4.
+      - Numeric bits 5-4 control H32 Packet Index and H33 Total Packets.
+    evidence:
+      - The HRR Scatter Record field table identifies the record as H34 and its members as H34.1-H34.4.
+      - The HRR Segment field table identifies H32 as Packet Index, H33 as Total Packets, and H34 as the repeated HRR Scatter Record.
+    note: The HRR existence-mask figure instead prints H32.1-H32.4 and H36-H37 at these positions; those labels are typographical errors and are not used by the toolkit API.

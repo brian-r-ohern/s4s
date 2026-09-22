@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "stanag4607/model.hpp"
 #include "stanag4607/dwell.hpp"
+#include "stanag4607/existence_masks.hpp"
 #include "stanag4607/segments.hpp"
 #include "stanag4607/writer.hpp"
 #include "stanag4607/validation.hpp"
@@ -38,7 +39,7 @@ void add(std::vector<uint8_t>&a,const std::vector<uint8_t>&b){a.insert(a.end(),b
 SecurityClassificationValue cls(int v){switch(v){case 1:return SecurityClassification::TopSecret;case 2:return SecurityClassification::Secret;case 3:return SecurityClassification::Confidential;case 4:return SecurityClassification::Restricted;case 5:return SecurityClassification::Unclassified;default:return UnknownEnumValue{(uint8_t)v};}}
 int clsval(const std::string&s){std::string u=s;std::transform(u.begin(),u.end(),u.begin(),::toupper);if(u=="TOP_SECRET"||u=="TOP-SECRET")return 1;if(u=="SECRET")return 2;if(u=="CONFIDENTIAL")return 3;if(u=="RESTRICTED")return 4;if(u=="UNCLASSIFIED")return 5;return std::stoi(s);}
 std::vector<uint8_t> jobB(const JobDefinitionSegment&j){
-  uint32_t m=0xfffffff0u;std::vector<uint8_t>o;
+  const auto m=job_definition_mask::named_fields;std::vector<uint8_t>o;
   auto U=[&](const char*field,long long v,int n){
     const auto bits=n*8;const auto maxv=n>=8?std::numeric_limits<uint64_t>::max():((uint64_t{1}<<bits)-1);
     if(v<0||static_cast<uint64_t>(v)>maxv)throw std::overflow_error(std::string("job_definition.")+field+" value="+std::to_string(v)+" out of range for U"+std::to_string(bits)+" (0.."+std::to_string(maxv)+")");

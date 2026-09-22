@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "stanag4607/validation.hpp"
 #include "stanag4607/dwell.hpp"
+#include "stanag4607/existence_masks.hpp"
 #include "stanag4607/segments.hpp"
 #include <sstream>
 
 namespace stanag4607 {
 namespace {
-bool bit(std::uint64_t mask, unsigned b) { return (mask & (std::uint64_t{1} << b)) != 0; }
 void add(std::vector<ValidationIssue>& out, std::string code, std::string id, std::string name,
          std::string msg, std::size_t pi, std::size_t si, std::uint64_t off,
          std::string severity="warning") {
@@ -54,11 +54,14 @@ std::vector<ValidationIssue> validate_packet(const Packet& p, std::size_t pi) {
           continue;
         }
         std::uint64_t m=0; for(int i=0;i<8;++i)m=(m<<8)|s.payload[i];
-        struct Req{unsigned bit; const char* id; const char* name;};
-        const Req common[]={{63,"D2","Revisit Index"},{62,"D3","Dwell Index"},{61,"D4","Last Dwell of Revisit"},{60,"D5","Target Report Count"}};
-        for (const auto& r:common) if(!bit(m,r.bit))
+        struct Req{dwell_mask::Mask field; const char* id; const char* name;};
+        const Req common[]={{dwell_mask::d2_revisit_index,"D2","Revisit Index"},
+                            {dwell_mask::d3_dwell_index,"D3","Dwell Index"},
+                            {dwell_mask::d4_last_dwell_of_revisit,"D4","Last Dwell of Revisit"},
+                            {dwell_mask::d5_target_report_count,"D5","Target Report Count"}};
+        for (const auto& r:common) if(!dwell_mask::contains(m,r.field))
           add(out,"MISSING_MANDATORY_FIELD",r.id,r.name,std::string("mandatory Dwell field omitted by existence mask: ")+r.name,pi,si+1,off);
-        if (p.header.framing_family!="edition-b" && !bit(m,59))
+        if (p.header.framing_family!="edition-b" && !dwell_mask::contains(m,dwell_mask::d6_dwell_time))
           add(out,"MISSING_MANDATORY_FIELD","D6","Dwell Time","mandatory legacy Dwell Time omitted by existence mask",pi,si+1,off);
         (void)decode_dwell_segment(s.payload,true,p.header.version_id,p.header.framing_family);
       } else if (type==1) {
